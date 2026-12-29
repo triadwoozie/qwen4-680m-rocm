@@ -1,0 +1,34 @@
+# Nested upstream clone & build directories
+llama.cpp/
+build/
+build-*/
+
+# Rust build artifacts
+qwen4-rs/target/
+**/target/
+
+# Model weights, packed experts, slot caches
+*.gguf
+*.cpack
+*.cidx
+*.bin
+*.trace
+models/
+
+# Binaries, backups, and anything that could contain local tokens/config
+*.bak
+*opencode.jsonc*
+*settings.json*
+*zshrc*
+llama-server*
+*.so
+*.so.*
+*.a
+*.o
+
+# Heavy runtime logs and telemetry dumps
+*.log
+*.csv
+__pycache__/
+*.pyc
+.DS_Store
