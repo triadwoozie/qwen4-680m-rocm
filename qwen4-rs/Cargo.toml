@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/qwen4-pack",
+    "crates/qwen4-ctl",
+    "crates/moe-cache-rs",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+debug = false
+strip = true
