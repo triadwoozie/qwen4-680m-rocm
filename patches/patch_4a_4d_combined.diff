@@ -1,0 +1,354 @@
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index 760a7d9..6be9770 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -1062,6 +1062,7 @@ ggml_backend_cuda_context::~ggml_backend_cuda_context() {
+ struct ggml_backend_cuda_buffer_context {
+     int device;
+     void * dev_ptr = nullptr;
++    bool is_host_mapped = false;
+     std::string name;
+ 
+ #ifdef GGML_USE_HIP
+@@ -1182,7 +1183,11 @@ struct ggml_backend_cuda_buffer_context {
+             CUDA_CHECK(cudaStreamDestroy(staged_stream));
+         }
+ #endif // GGML_USE_HIP
+-        CUDA_CHECK(cudaFree(dev_ptr));
++        if (is_host_mapped) {
++            CUDA_CHECK(cudaFreeHost(dev_ptr));
++        } else {
++            CUDA_CHECK(cudaFree(dev_ptr));
++        }
+     }
+ };
+ 
+@@ -1451,16 +1456,39 @@ static ggml_backend_buffer_t ggml_backend_cuda_buffer_type_alloc_buffer(ggml_bac
+ 
+     ggml_cuda_set_device(buft_ctx->device);
+ 
+-    void * dev_ptr;
+-    cudaError_t err = ggml_cuda_device_malloc(&dev_ptr, size, buft_ctx->device);
+-    if (err != cudaSuccess) {
+-        // clear the error
+-        (void)cudaGetLastError();
+-        GGML_LOG_ERROR("%s: allocating %.2f MiB on device %d: cudaMalloc failed: %s\n", __func__, size / 1024.0 / 1024.0, buft_ctx->device, cudaGetErrorString(err));
+-        return nullptr;
++    void * dev_ptr = nullptr;
++    bool is_host_mapped = false;
++#ifdef GGML_USE_HIP
++    if (const char * env_zc = getenv("LLAMA_MOE_CACHE_ZERO_COPY"); env_zc != nullptr && strcmp(env_zc, "1") == 0 && size >= (1024ull << 20)) {
++        void * h_ptr = nullptr;
++        void * d_ptr = nullptr;
++        if (hipHostMalloc(&h_ptr, size, hipHostMallocMapped) == hipSuccess) {
++            if (hipHostGetDevicePointer(&d_ptr, h_ptr, 0) == hipSuccess && d_ptr == h_ptr && (((uintptr_t) h_ptr) & 4095) == 0) {
++                dev_ptr = d_ptr;
++                is_host_mapped = true;
++                GGML_LOG_INFO("%s: LLAMA_MOE_CACHE_ZERO_COPY=1 allocated %.2f MiB hipHostMallocMapped buffer (h==d, 4KiB-aligned)\n", __func__, size / 1024.0 / 1024.0);
++            } else {
++                (void) hipHostFree(h_ptr);
++                GGML_LOG_WARN("%s: hipHostMallocMapped pointer mismatch/unaligned, falling back to hipMalloc\n", __func__);
++            }
++        } else {
++            (void) hipGetLastError();
++            GGML_LOG_WARN("%s: hipHostMallocMapped failed for %.2f MiB, falling back to hipMalloc\n", __func__, size / 1024.0 / 1024.0);
++        }
++    }
++#endif
++    if (dev_ptr == nullptr) {
++        cudaError_t err = ggml_cuda_device_malloc(&dev_ptr, size, buft_ctx->device);
++        if (err != cudaSuccess) {
++            // clear the error
++            (void)cudaGetLastError();
++            GGML_LOG_ERROR("%s: allocating %.2f MiB on device %d: cudaMalloc failed: %s\n", __func__, size / 1024.0 / 1024.0, buft_ctx->device, cudaGetErrorString(err));
++            return nullptr;
++        }
+     }
+ 
+     ggml_backend_cuda_buffer_context * ctx = new ggml_backend_cuda_buffer_context(buft_ctx->device, dev_ptr);
++    ctx->is_host_mapped = is_host_mapped;
+ 
+     return ggml_backend_buffer_init(buft, ggml_backend_cuda_buffer_interface, ctx, size);
+ }
+diff --git a/src/llama-moe-cache.cpp b/src/llama-moe-cache.cpp
+index 20d6ce0..89012cc 100644
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -30,6 +30,9 @@
+ #include <vector>
+ 
+ #if defined(__linux__)
++#include <linux/io_uring.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
+ #include <unistd.h>
+ #elif defined(__APPLE__)
+ #include <fcntl.h>
+@@ -588,6 +591,67 @@ struct moe_cache_reader {
+     bool   ok    = true; // false after a failed read, then the uploads read through mmap
+     size_t bytes = 0;    // read with direct I/O
+ 
++#if defined(__linux__)
++    struct uring_state {
++        int                   fd       = -1;
++        void                * sq_ptr   = nullptr;
++        size_t                sq_sz    = 0;
++        struct io_uring_sqe * sqes     = nullptr;
++        size_t                sqe_sz   = 0;
++        unsigned            * sq_head  = nullptr;
++        unsigned            * sq_tail  = nullptr;
++        unsigned            * sq_mask  = nullptr;
++        unsigned            * sq_array = nullptr;
++        unsigned            * cq_head  = nullptr;
++        unsigned            * cq_tail  = nullptr;
++        unsigned            * cq_mask  = nullptr;
++        struct io_uring_cqe * cqes     = nullptr;
++        bool init(unsigned entries = 64) {
++            struct io_uring_params p{};
++            fd = (int) syscall(__NR_io_uring_setup, entries, &p);
++            if (fd < 0) {
++                return false;
++            }
++            sq_sz  = p.sq_off.array + p.sq_entries * sizeof(unsigned);
++            sq_ptr = mmap(nullptr, sq_sz, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, fd, IORING_OFF_SQ_RING);
++            if (sq_ptr == MAP_FAILED) {
++                close(fd);
++                fd = -1;
++                return false;
++            }
++            sqe_sz = p.sq_entries * sizeof(struct io_uring_sqe);
++            sqes   = (struct io_uring_sqe *) mmap(nullptr, sqe_sz, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, fd, IORING_OFF_SQES);
++            if (sqes == MAP_FAILED) {
++                munmap(sq_ptr, sq_sz);
++                close(fd);
++                fd = -1;
++                return false;
++            }
++            uint8_t * s = (uint8_t *) sq_ptr;
++            sq_head  = (unsigned *) (s + p.sq_off.head);
++            sq_tail  = (unsigned *) (s + p.sq_off.tail);
++            sq_mask  = (unsigned *) (s + p.sq_off.ring_mask);
++            sq_array = (unsigned *) (s + p.sq_off.array);
++            cq_head  = (unsigned *) (s + p.cq_off.head);
++            cq_tail  = (unsigned *) (s + p.cq_off.tail);
++            cq_mask  = (unsigned *) (s + p.cq_off.ring_mask);
++            cqes     = (struct io_uring_cqe *) (s + p.cq_off.cqes);
++            return true;
++        }
++        ~uring_state() {
++            if (sqes && sqes != MAP_FAILED) munmap(sqes, sqe_sz);
++            if (sq_ptr && sq_ptr != MAP_FAILED) munmap(sq_ptr, sq_sz);
++            if (fd >= 0) close(fd);
++        }
++        int enter(unsigned to_submit, unsigned min_complete, unsigned flags) {
++            return (int) syscall(__NR_io_uring_enter, fd, to_submit, min_complete, flags, nullptr, 0);
++        }
++    };
++    uring_state uring;
++    bool use_uring = false;
++    bool zero_copy = false;
++#endif
++
+     // the workers read pieces[n_taken, n_ready), the calling thread uploads them in order
+     std::vector<std::thread> workers;
+     std::mutex mutex;
+@@ -659,10 +723,31 @@ struct moe_cache_reader {
+                 st.slots.push_back({ base + i*slot_size, ggml_backend_event_new(dev), false });
+             }
+         }
++#if defined(__linux__)
++        if (const char * env_ur = getenv("LLAMA_MOE_CACHE_IO_URING"); env_ur != nullptr && std::strcmp(env_ur, "1") == 0) {
++            if (uring.init(64)) {
++                use_uring = true;
++                if (const char * env_zc = getenv("LLAMA_MOE_CACHE_ZERO_COPY"); env_zc != nullptr && std::strcmp(env_zc, "1") == 0) {
++                    zero_copy = true;
++                    LLAMA_LOG_INFO("%s: ZERO-COPY mode enabled (O_DIRECT io_uring straight into hipHostMallocMapped cache slots, skipping staging/hipMemcpy)\n", __func__);
++                }
++                LLAMA_LOG_INFO("%s: reading the uploaded experts with raw Linux io_uring + direct I/O (0 worker threads, %d pinned slots of %zu MiB per device)\n", __func__, n_slots, slot_size/1024/1024);
++            } else {
++                LLAMA_LOG_WARN("%s: io_uring_setup failed (errno=%d), falling back to %d pread threads\n", __func__, errno, n_threads);
++            }
++        }
++        if (!use_uring) {
++            for (int32_t i = 0; i < n_threads; ++i) {
++                workers.emplace_back([this] { worker(); });
++            }
++            LLAMA_LOG_INFO("%s: reading the uploaded experts with direct I/O, %d threads, %d pinned slots of %zu MiB per device\n", __func__, n_threads, n_slots, slot_size/1024/1024);
++        }
++#else
+         for (int32_t i = 0; i < n_threads; ++i) {
+             workers.emplace_back([this] { worker(); });
+         }
+         LLAMA_LOG_INFO("%s: reading the uploaded experts with direct I/O, %d threads, %d pinned slots of %zu MiB per device\n", __func__, n_threads, n_slots, slot_size/1024/1024);
++#endif
+ #else
+         GGML_UNUSED(model);
+         GGML_UNUSED(backends);
+@@ -806,6 +891,167 @@ struct moe_cache_reader {
+             n_taken = 0;
+         }
+ 
++#if defined(__linux__)
++        if (use_uring && !pieces.empty()) {
++            // Fast path: zero-copy O_DIRECT straight into 4KiB-aligned hipHostMallocMapped destination slots
++            if (zero_copy) {
++                ggml_backend_synchronize(backend);
++                size_t n_zc = 0;
++                bool all_zc = true;
++                for (size_t i = 0; i < pieces.size(); ++i) {
++                    const piece & p = pieces[i];
++                    uint8_t * dst_ptr = (uint8_t *) p.dst->data + p.dst_offs;
++                    if (p.skew != 0 || p.n != p.size || p.n_need < p.size || (((uintptr_t) dst_ptr) & (p.align - 1)) != 0) {
++                        all_zc = false;
++                        break;
++                    }
++                    n_zc++;
++                }
++                if (all_zc && n_zc == pieces.size()) {
++                    size_t n_disp = 0, inflight = 0, done = 0;
++                    const size_t qd = 32;
++                    while (ok && done < pieces.size()) {
++                        unsigned submitted = 0;
++                        unsigned tail = *uring.sq_tail;
++                        while (n_disp < pieces.size() && inflight < qd) {
++                            const piece & p = pieces[n_disp];
++                            uint8_t * dst_ptr = (uint8_t *) p.dst->data + p.dst_offs;
++                            unsigned idx = tail & *uring.sq_mask;
++                            struct io_uring_sqe & sqe = uring.sqes[idx];
++                            std::memset(&sqe, 0, sizeof(sqe));
++                            sqe.opcode    = IORING_OP_READ;
++                            sqe.fd        = p.fd;
++                            sqe.off       = p.offs;
++                            sqe.addr      = (uint64_t) dst_ptr;
++                            sqe.len       = (unsigned) p.size;
++                            sqe.user_data = n_disp;
++                            uring.sq_array[idx] = idx;
++                            tail++;
++                            n_disp++;
++                            inflight++;
++                            submitted++;
++                        }
++                        if (submitted) {
++                            std::atomic_thread_fence(std::memory_order_release);
++                            *uring.sq_tail = tail;
++                        }
++                        unsigned wait_n = (n_disp == pieces.size()) ? (unsigned) inflight : 1;
++                        int r = uring.enter(submitted, wait_n, IORING_ENTER_GETEVENTS);
++                        if (r < 0 && errno != EINTR) {
++                            LLAMA_LOG_WARN("%s: zero-copy io_uring_enter failed (errno=%d)\n", __func__, errno);
++                            ok = false;
++                            break;
++                        }
++                        unsigned head = *uring.cq_head;
++                        std::atomic_thread_fence(std::memory_order_acquire);
++                        while (head != *uring.cq_tail) {
++                            struct io_uring_cqe & cqe = uring.cqes[head & *uring.cq_mask];
++                            const size_t pi = (size_t) cqe.user_data;
++                            if (pi < pieces.size() && cqe.res >= (int) pieces[pi].n_need) {
++                                bytes += pieces[pi].n;
++                            } else {
++                                LLAMA_LOG_WARN("%s: zero-copy io_uring read failed (res=%d)\n", __func__, cqe.res);
++                                ok = false;
++                            }
++                            head++;
++                            inflight--;
++                            done++;
++                        }
++                        *uring.cq_head = head;
++                    }
++                    if (ok) {
++                        return;
++                    }
++                }
++            }
++            size_t n_disp = 0;
++            size_t inflight = 0;
++            for (size_t i = 0; i < pieces.size(); ++i) {
++                unsigned submitted = 0;
++                unsigned tail = *uring.sq_tail;
++                while (ok && n_disp < pieces.size() && n_disp < i + st.slots.size()) {
++                    slot & s = st.slots[(st.next + n_disp) % st.slots.size()];
++                    if (s.busy) {
++                        if (s.event) {
++                            ggml_backend_event_synchronize(s.event);
++                        } else {
++                            ggml_backend_synchronize(backend);
++                        }
++                        s.busy = false;
++                    }
++                    pieces[n_disp].buf = s.data;
++                    unsigned idx = tail & *uring.sq_mask;
++                    struct io_uring_sqe & sqe = uring.sqes[idx];
++                    std::memset(&sqe, 0, sizeof(sqe));
++                    sqe.opcode    = IORING_OP_READ;
++                    sqe.fd        = pieces[n_disp].fd;
++                    sqe.off       = pieces[n_disp].offs;
++                    sqe.addr      = (uint64_t) pieces[n_disp].buf;
++                    sqe.len       = (unsigned) pieces[n_disp].size;
++                    sqe.user_data = n_disp;
++                    uring.sq_array[idx] = idx;
++                    tail++;
++                    n_disp++;
++                    inflight++;
++                    submitted++;
++                }
++                if (submitted) {
++                    std::atomic_thread_fence(std::memory_order_release);
++                    *uring.sq_tail = tail;
++                    int r = uring.enter(submitted, state[i] == 0 ? 1 : 0, state[i] == 0 ? IORING_ENTER_GETEVENTS : 0);
++                    if (r < 0 && errno != EINTR) {
++                        LLAMA_LOG_WARN("%s: io_uring_enter failed (errno=%d), reading through mmap from now on\n", __func__, errno);
++                        ok = false;
++                    }
++                }
++                while (ok && state[i] == 0 && inflight > 0) {
++                    unsigned head = *uring.cq_head;
++                    std::atomic_thread_fence(std::memory_order_acquire);
++                    bool reaped = false;
++                    while (head != *uring.cq_tail) {
++                        struct io_uring_cqe & cqe = uring.cqes[head & *uring.cq_mask];
++                        const size_t pi = (size_t) cqe.user_data;
++                        if (pi < state.size()) {
++                            state[pi] = (cqe.res >= (int) pieces[pi].n_need) ? 1 : 2;
++                        }
++                        head++;
++                        inflight--;
++                        reaped = true;
++                    }
++                    *uring.cq_head = head;
++                    if (state[i] != 0) {
++                        break;
++                    }
++                    if (!reaped) {
++                        int r = uring.enter(0, 1, IORING_ENTER_GETEVENTS);
++                        if (r < 0 && errno != EINTR) {
++                            ok = false;
++                            break;
++                        }
++                    }
++                }
++                const piece & p = pieces[i];
++                if (p.buf != nullptr && state[i] == 1) {
++                    ggml_backend_tensor_set_async(backend, p.dst, p.buf + p.skew, p.dst_offs, p.n);
++                    slot & s = st.slots[(st.next + i) % st.slots.size()];
++                    if (s.event) {
++                        ggml_backend_event_record(s.event, backend);
++                    }
++                    s.busy = true;
++                    bytes += p.n;
++                } else {
++                    if (state[i] == 2 && ok) {
++                        LLAMA_LOG_WARN("%s: io_uring read failed, reading through mmap from now on\n", __func__);
++                        ok = false;
++                    }
++                    ggml_backend_tensor_set_async(backend, p.dst, p.src, p.dst_offs, p.n);
++                }
++            }
++            st.next = (st.next + n_disp) % st.slots.size();
++            return;
++        }
++#endif
++
+         // keep up to n_slots reads in flight, a slot is reused once the upload from it is done
+         size_t n_disp = 0;
+         for (size_t i = 0; i < pieces.size(); ++i) {

@@ -1,0 +1,35 @@
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index 8471746..7b794cf 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -756,7 +756,29 @@ llama_model_qwen4exp::graph_mtp::graph_mtp(const llm_graph_params & params) :
+     cb(cur, "result_norm", -1);
+     res->t_embd = cur;
+ 
+-    cur = build_lora_mm(model.output, cur);
++    const int64_t n_vocab = model.output->ne[1];
++    static const int64_t mtp_draft_vocab = []() -> int64_t {
++        const char * env = std::getenv("LLAMA_MTP_DRAFT_VOCAB");
++        return (env && *env) ? std::max<int64_t>(0, std::atoll(env)) : 0;
++    }();
++    // Preserve trailing Qwen4 special/control tokens (eos=248046, pad=248044, image=248056, etc.)
++    const int64_t spec_start = 248044;
++    if (mtp_draft_vocab > 0 && mtp_draft_vocab < spec_start && n_vocab > spec_start) {
++        const int64_t n_keep = mtp_draft_vocab;
++        const int64_t n_spec = n_vocab - spec_start;
++        const int64_t n_gap  = spec_start - n_keep;
++        const int64_t n_out  = cur->ne[1];
++        ggml_tensor * head_pre  = ggml_view_2d(ctx0, model.output, model.output->ne[0], n_keep, model.output->nb[1], 0);
++        ggml_tensor * head_spec = ggml_view_2d(ctx0, model.output, model.output->ne[0], n_spec, model.output->nb[1], (size_t) spec_start * model.output->nb[1]);
++        ggml_tensor * logits_pre  = build_lora_mm(head_pre, cur);
++        ggml_tensor * logits_spec = build_lora_mm(head_spec, cur);
++        ggml_tensor * gap_buf = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, n_gap, n_out);
++        gap_buf = ggml_fill(ctx0, gap_buf, -INFINITY);
++        cur = ggml_concat(ctx0, logits_pre, gap_buf, 0);
++        cur = ggml_concat(ctx0, cur, logits_spec, 0);
++    } else {
++        cur = build_lora_mm(model.output, cur);
++    }
+     cb(cur, "result_output", -1);
+     res->t_logits = cur;
+ }
