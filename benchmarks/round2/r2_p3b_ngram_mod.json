@@ -1,0 +1,37 @@
+{
+  "label": "r2_p3b_ngram_mod",
+  "spec_type": "draft-mtp,ngram-mod",
+  "extra_arg": [
+    "--spec-ngram-mod-n-match", "24",
+    "--spec-ngram-mod-n-min", "0",
+    "--spec-ngram-mod-n-max", "16"
+  ],
+  "cases": {
+    "short": { "wall_s": 15.25, "pp": 123.68, "tg": 24.23, "acc": "141/226", "ms_per_step": 91.51, "sha": "c448f319aaa3bc20" },
+    "long": { "wall_s": 31.08, "pp": 249.39, "tg": 24.27, "acc": "140/230", "ms_per_step": 90.57, "sha": "5da02411dde1e300" },
+    "tool_call": { "wall_s": 6.07, "pp": 78.64, "tg": 25.61, "acc": "51/57", "ms_per_step": 104.11, "sha": "cc466b515e201794" },
+    "pal_1": { "wall_s": 7.50, "pp": 43.18, "tg": 24.44, "acc": "94/127", "ms_per_step": 98.56, "sha": "24f6331aae667b7a" },
+    "pal_2": { "wall_s": 5.53, "pp": 21.54, "tg": 29.80, "acc": "108/142", "ms_per_step": 102.62, "sha": "0bee4cf821376182" },
+    "pal_3": { "wall_s": 2.93, "pp": 24.47, "tg": 57.51, "acc": "146/147", "ms_per_step": 197.49, "sha": "0bee4cf821376182" },
+    "prose": { "wall_s": 8.67, "pp": 32.04, "tg": 21.00, "acc": "74/170", "ms_per_step": 88.02, "sha": "c9233ad8e1405191" }
+  },
+  "wall7_s": 77.03,
+  "status": "ok (json mem summary fixed after run; poller stats omitted from saved run)",
+  "ngram_stats": {
+    "calls_b_g_a": "7 / 469 / 13",
+    "gen_drafts": 13,
+    "acc_drafts": 12,
+    "gen_tokens": 188,
+    "acc_tokens": 175,
+    "mean_acc_len": 14.46,
+    "dur_b_g_a_ms": "0.427, 1.800, 0.034"
+  },
+  "cache_lines": [
+    "ubatch <= 8: hits = 286820, misses = 19574 (0 on the CPU), hit rate = 93.61%, uploaded = 17410.61 MiB",
+    "ubatch  > 8: hits = 27894, misses = 8181 (0 on the CPU), hit rate = 77.32%, uploaded = 7306.05 MiB",
+    "large batches: 40899 experts copied from the cache, 11919.62 MiB",
+    "direct I/O: 44176.06 MiB read",
+    "ROCm0 compute buffer: 6 layers, 832 slots, filled 4 times"
+  ],
+  "dmesg_events": 0
+}
