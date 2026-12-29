@@ -1,0 +1,46 @@
+{
+  "mode": "warmup",
+  "warmup": 0,
+  "load_s": 3.53,
+  "healthy": true,
+  "cases": {
+    "t1_hi_nothink": {
+      "wall_s": 2.11,
+      "pp_tps": 16.37,
+      "tg_tps": 17.14,
+      "pred_n": 12,
+      "draft_n": 8,
+      "accepted": 8,
+      "steps": 4,
+      "ms_per_step": 160.47,
+      "finish_reason": "stop",
+      "reasoning_len": 0,
+      "content_len": 34
+    },
+    "t2_pal": {
+      "wall_s": 8.3,
+      "pp_tps": 36.31,
+      "tg_tps": 23.07,
+      "pred_n": 160,
+      "draft_n": 124,
+      "accepted": 96,
+      "steps": 64,
+      "ms_per_step": 107.69,
+      "finish_reason": "length",
+      "reasoning_len": 214,
+      "content_len": 428
+    }
+  },
+  "mem": {
+    "peak_gpu_mib": 9617.0,
+    "peak_rss_mib": 2981.5,
+    "min_avail_mib": 2173.6,
+    "start_t1_c": 53.9,
+    "start_t2_c": 58.9,
+    "peak_t1_c": 55.9,
+    "peak_t2_c": 72.8,
+    "rchar_gib": 8.84,
+    "read_bytes_gib": 9.37,
+    "abort": null
+  }
+}

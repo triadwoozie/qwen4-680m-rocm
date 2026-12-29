@@ -1,0 +1,27 @@
+{
+  "label": "qwen4_2048_ub128_ns1",
+  "moe_cache_mib": 2048,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 2048 --moe-cache-cpu-share 0 --parallel 1 -c 8192 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 -ub 128",
+  "status": "aborted_or_error: HTTP Error 500: Internal Server Error",
+  "cold_load_s": 4.52,
+  "mem": {
+    "peak_vram_mib": 955.1,
+    "peak_gtt_mib": 4207.8,
+    "peak_total_gpu_mib": 5162.9,
+    "peak_rss_mib": 1653.9,
+    "min_mem_avail_mib": 5700.7,
+    "start_cached_mib": 5463.7,
+    "max_cached_mib": 5871.1,
+    "cached_delta_mib": 407.4,
+    "peak_swap_used_mib": 1700.8,
+    "peak_nvme_temp1_c": 45.9,
+    "peak_nvme_temp2_c": 61.9,
+    "peak_nvme_temp3_c": 45.9,
+    "abort_reason": null,
+    "total_rchar": 8157821979,
+    "total_syscr": 27055,
+    "total_read_bytes": 7212404736,
+    "total_write_bytes": 290816
+  }
+}

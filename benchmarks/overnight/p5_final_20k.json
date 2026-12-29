@@ -1,0 +1,103 @@
+{
+  "label": "p5_final_20k",
+  "extra_env": [
+    "LLAMA_MOE_CACHE_IO_URING=1",
+    "LLAMA_MOE_CACHE_PACK=/home/triadwoozie/models/qwen4_experts"
+  ],
+  "ub": 2048,
+  "cases": {
+    "short": {
+      "wall_s": 15.72,
+      "pp": 115.11,
+      "tg": 23.95,
+      "acc": "141/226",
+      "ms_per_step": 92.59,
+      "sha": "c448f319aaa3bc20",
+      "rb_mib": 11692.5
+    },
+    "long": {
+      "wall_s": 31.64,
+      "pp": 245.1,
+      "tg": 23.84,
+      "acc": "140/230",
+      "ms_per_step": 92.23,
+      "sha": "5da02411dde1e300",
+      "rb_mib": 15209.7
+    },
+    "tool_call": {
+      "wall_s": 6.12,
+      "pp": 78.44,
+      "tg": 25.27,
+      "acc": "51/58",
+      "ms_per_step": 105.52,
+      "sha": "cc466b515e201794",
+      "rb_mib": 6835.0
+    },
+    "pal_1": {
+      "wall_s": 7.07,
+      "pp": 41.62,
+      "tg": 26.36,
+      "acc": "94/127",
+      "ms_per_step": 91.39,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 3917.2
+    },
+    "pal_2": {
+      "wall_s": 5.79,
+      "pp": 26.9,
+      "tg": 28.17,
+      "acc": "94/127",
+      "ms_per_step": 85.51,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 1777.8
+    },
+    "pal_3": {
+      "wall_s": 5.69,
+      "pp": 23.18,
+      "tg": 28.83,
+      "acc": "94/127",
+      "ms_per_step": 83.57,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 1576.1
+    },
+    "prose": {
+      "wall_s": 8.31,
+      "pp": 37.03,
+      "tg": 21.61,
+      "acc": "74/170",
+      "ms_per_step": 85.56,
+      "sha": "c9233ad8e1405191",
+      "rb_mib": 3245.8
+    },
+    "niah_20k": {
+      "wall_s": 110.44,
+      "pp": 229.21,
+      "tg": 22.74,
+      "acc": "249/318",
+      "ms_per_step": 112.13,
+      "sha": "1e8bb4f0fea7953b",
+      "rb_mib": 50040.0,
+      "hits": "3/3"
+    }
+  },
+  "load_s": 3.52,
+  "status": "ok",
+  "cache_lines": [
+    "0.01.674.113 I moe_cache_reader: contiguous expert pack enabled: /home/triadwoozie/models/qwen4_experts.cpack (120 tensor maps)",
+    "0.01.674.428 I moe_cache_reader: reading the uploaded experts with raw Linux io_uring + direct I/O (0 worker threads, 32 pinned slots of 2 MiB per device)",
+    "3.14.308.985 I llama_moe_cache: ubatch <= 8: hits = 436424, misses = 29202 (0 on the CPU), hit rate = 93.73%, uploaded = 26085.80 MiB",
+    "3.14.308.992 I llama_moe_cache: ubatch  > 8: hits = 6019, misses = 6448 (0 on the CPU), hit rate = 48.28%, uploaded = 5675.09 MiB",
+    "3.14.308.995 I llama_moe_cache: large batches: 134997 experts copied from the cache, 39449.35 MiB",
+    "3.14.308.997 I llama_moe_cache: direct I/O: 93416.02 MiB read",
+    "3.14.309.000 I llama_moe_cache: ROCm0 compute buffer: 6 layers, 832 slots, filled 5 times"
+  ],
+  "mem": {
+    "peak_gpu_mib": 9150.0,
+    "peak_rss_mib": 3192.8,
+    "min_avail_mib": 2538.1,
+    "peak_t1": 63.9,
+    "peak_t2": 81.8,
+    "max_swap_delta": 1.5,
+    "abort": null
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "label": "t2_b2_nobudget_bs",
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 8192 -b 2048 -ub 2048 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 0.0 --spec-type draft-mtp --spec-draft-n-max 2 -lv 4 --seed 42 -bs",
+  "status": "ok",
+  "cold_load_s": 3.01,
+  "pal_1": {
+    "wall_s": 9.04,
+    "read_bytes_delta": 6331850752,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 43,
+      "prompt_ms": 2380.891,
+      "prompt_per_token_ms": 55.36955813953489,
+      "prompt_per_second": 18.060465598803138,
+      "predicted_n": 160,
+      "predicted_ms": 6650.254,
+      "predicted_per_token_ms": 41.82549685534591,
+      "predicted_per_second": 23.908861225450938,
+      "draft_n": 136,
+      "draft_n_accepted": 90
+    },
+    "steps": 70,
+    "tok_per_step": 2.286,
+    "ms_per_step": 95.0,
+    "accept_pct": 66.2,
+    "sha256": "d6dbd38e8f057d14",
+    "finish_reason": "length"
+  },
+  "pal_2": {
+    "wall_s": 5.87,
+    "read_bytes_delta": 1774776320,
+    "timings": {
+      "cache_n": 39,
+      "prompt_n": 4,
+      "prompt_ms": 159.019,
+      "prompt_per_token_ms": 39.75475,
+      "prompt_per_second": 25.154226853394878,
+      "predicted_n": 160,
+      "predicted_ms": 5705.459,
+      "predicted_per_token_ms": 35.88338993710692,
+      "predicted_per_second": 27.868047075616527,
+      "draft_n": 136,
+      "draft_n_accepted": 90
+    },
+    "steps": 70,
+    "tok_per_step": 2.286,
+    "ms_per_step": 81.51,
+    "accept_pct": 66.2,
+    "sha256": "d6dbd38e8f057d14",
+    "finish_reason": "length"
+  },
+  "pal_3": {
+    "wall_s": 5.84,
+    "read_bytes_delta": 1662689280,
+    "timings": {
+      "cache_n": 39,
+      "prompt_n": 4,
+      "prompt_ms": 164.114,
+      "prompt_per_token_ms": 41.0285,
+      "prompt_per_second": 24.373301485552727,
+      "predicted_n": 160,
+      "predicted_ms": 5674.481,
+      "predicted_per_token_ms": 35.68855974842767,
+      "predicted_per_second": 28.020183696094854,
+      "draft_n": 136,
+      "draft_n_accepted": 90
+    },
+    "steps": 70,
+    "tok_per_step": 2.286,
+    "ms_per_step": 81.06,
+    "accept_pct": 66.2,
+    "sha256": "d6dbd38e8f057d14",
+    "finish_reason": "length"
+  },
+  "prose": {
+    "wall_s": 8.4,
+    "read_bytes_delta": 3655073792,
+    "timings": {
+      "cache_n": 13,
+      "prompt_n": 35,
+      "prompt_ms": 915.537,
+      "prompt_per_token_ms": 26.1582,
+      "prompt_per_second": 38.22893012516152,
+      "predicted_n": 160,
+      "predicted_ms": 7481.464,
+      "predicted_per_token_ms": 47.05323270440252,
+      "predicted_per_second": 21.25252490688988,
+      "draft_n": 163,
+      "draft_n_accepted": 76
+    },
+    "steps": 84,
+    "tok_per_step": 1.905,
+    "ms_per_step": 89.07,
+    "accept_pct": 46.6,
+    "sha256": "ead5af26463bac5c",
+    "finish_reason": "length"
+  },
+  "short_greedy": {
+    "wall_s": 15.11,
+    "read_bytes_delta": 8445788160,
+    "timings": {
+      "cache_n": 13,
+      "prompt_n": 571,
+      "prompt_ms": 3827.191,
+      "prompt_per_token_ms": 6.702611208406305,
+      "prompt_per_second": 149.19558496035344,
+      "predicted_n": 256,
+      "predicted_ms": 11279.683,
+      "predicted_per_token_ms": 44.23405098039216,
+      "predicted_per_second": 22.60701830007102,
+      "draft_n": 242,
+      "draft_n_accepted": 133
+    },
+    "steps": 123,
+    "tok_per_step": 2.081,
+    "ms_per_step": 91.7,
+    "accept_pct": 55.0,
+    "sha256": "2bfe533b59f4d94c",
+    "finish_reason": "length"
+  },
+  "cache_lines": [
+    "0.47.260.975 I llama_moe_cache: ubatch <= 8: hits = 256675, misses = 14106 (0 on the CPU), hit rate = 94.79%, uploaded = 12571.08 MiB",
+    "0.47.260.981 I llama_moe_cache: ubatch  > 8: hits = 3582, misses = 5278 (0 on the CPU), hit rate = 40.43%, uploaded = 4626.70 MiB",
+    "0.47.260.982 I llama_moe_cache: large batches: 10146 experts copied from the cache, 2940.30 MiB",
+    "0.47.260.984 I llama_moe_cache: direct I/O: 20786.39 MiB read",
+    "0.47.260.986 I llama_moe_cache: ROCm0 compute buffer: 5 layers, 687 slots, filled 2 times"
+  ],
+  "sampling_lines": [
+    "0.00.076.900 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20",
+    "0.00.076.991 I llama_model_loader: - kv  38:           qwen4exp.attention.indexer.top_k u32              = 2048",
+    "0.02.683.414 I spec common_specu: - n_max=2, n_min=0, p_min=0.00, n_embd=8192, backend_sampling=1",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000"
+  ],
+  "mem": {
+    "peak_vram_mib": 428.3,
+    "peak_gtt_mib": 7933.3,
+    "peak_total_gpu_mib": 8361.6,
+    "peak_rss_mib": 3038.6,
+    "min_mem_avail_mib": 2763.2,
+    "peak_swap_used_mib": 2467.4,
+    "max_swap_delta_mib": 49.4,
+    "peak_nvme_temp1_c": 59.9,
+    "peak_nvme_temp2_c": 77.8,
+    "abort_reason": null,
+    "total_read_bytes": 22485860352
+  }
+}

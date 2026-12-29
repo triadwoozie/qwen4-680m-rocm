@@ -1,0 +1,122 @@
+{
+  "label": "t2_b1_nobudget",
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 8192 -b 2048 -ub 2048 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 0.0 --spec-type draft-mtp --spec-draft-n-max 2 -lv 4 --seed 42",
+  "status": "error: HTTP Error 503: Service Unavailable",
+  "cold_load_s": 3.01,
+  "pal_1": {
+    "wall_s": 8.53,
+    "read_bytes_delta": 6265290752,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 43,
+      "prompt_ms": 2008.486,
+      "prompt_per_token_ms": 46.708976744186046,
+      "prompt_per_second": 21.40916093017327,
+      "predicted_n": 160,
+      "predicted_ms": 6515.541,
+      "predicted_per_token_ms": 40.97824528301887,
+      "predicted_per_second": 24.403192305903683,
+      "draft_n": 136,
+      "draft_n_accepted": 90
+    },
+    "steps": 70,
+    "tok_per_step": 2.286,
+    "ms_per_step": 93.08,
+    "accept_pct": 66.2,
+    "sha256": "d6dbd38e8f057d14",
+    "finish_reason": "length"
+  },
+  "pal_2": {
+    "wall_s": 5.99,
+    "read_bytes_delta": 1774776320,
+    "timings": {
+      "cache_n": 39,
+      "prompt_n": 4,
+      "prompt_ms": 163.486,
+      "prompt_per_token_ms": 40.8715,
+      "prompt_per_second": 24.46692683165531,
+      "predicted_n": 160,
+      "predicted_ms": 5819.641,
+      "predicted_per_token_ms": 36.60151572327044,
+      "predicted_per_second": 27.321272910133118,
+      "draft_n": 136,
+      "draft_n_accepted": 90
+    },
+    "steps": 70,
+    "tok_per_step": 2.286,
+    "ms_per_step": 83.14,
+    "accept_pct": 66.2,
+    "sha256": "d6dbd38e8f057d14",
+    "finish_reason": "length"
+  },
+  "pal_3": {
+    "wall_s": 5.88,
+    "read_bytes_delta": 1662525440,
+    "timings": {
+      "cache_n": 39,
+      "prompt_n": 4,
+      "prompt_ms": 157.622,
+      "prompt_per_token_ms": 39.4055,
+      "prompt_per_second": 25.37716816180482,
+      "predicted_n": 160,
+      "predicted_ms": 5717.729,
+      "predicted_per_token_ms": 35.96055974842768,
+      "predicted_per_second": 27.8082434477045,
+      "draft_n": 136,
+      "draft_n_accepted": 90
+    },
+    "steps": 70,
+    "tok_per_step": 2.286,
+    "ms_per_step": 81.68,
+    "accept_pct": 66.2,
+    "sha256": "d6dbd38e8f057d14",
+    "finish_reason": "length"
+  },
+  "prose": {
+    "wall_s": 8.07,
+    "read_bytes_delta": 3644530688,
+    "timings": {
+      "cache_n": 13,
+      "prompt_n": 35,
+      "prompt_ms": 880.543,
+      "prompt_per_token_ms": 25.158371428571428,
+      "prompt_per_second": 39.74820082608118,
+      "predicted_n": 160,
+      "predicted_ms": 7183.659,
+      "predicted_per_token_ms": 45.18024528301886,
+      "predicted_per_second": 22.13356730880461,
+      "draft_n": 163,
+      "draft_n_accepted": 76
+    },
+    "steps": 84,
+    "tok_per_step": 1.905,
+    "ms_per_step": 85.52,
+    "accept_pct": 46.6,
+    "sha256": "ead5af26463bac5c",
+    "finish_reason": "length"
+  },
+  "cache_lines": [],
+  "sampling_lines": [
+    "0.00.087.230 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20",
+    "0.00.087.308 I llama_model_loader: - kv  38:           qwen4exp.attention.indexer.top_k u32              = 2048",
+    "0.02.690.177 I spec common_specu: - n_max=2, n_min=0, p_min=0.00, n_embd=8192, backend_sampling=1",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.600",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000"
+  ],
+  "mem": {
+    "peak_vram_mib": 428.7,
+    "peak_gtt_mib": 7926.7,
+    "peak_total_gpu_mib": 8355.4,
+    "peak_rss_mib": 3038.9,
+    "min_mem_avail_mib": 2922.6,
+    "peak_swap_used_mib": 2428.6,
+    "max_swap_delta_mib": 279.6,
+    "peak_nvme_temp1_c": 58.9,
+    "peak_nvme_temp2_c": 77.8,
+    "abort_reason": "SwapUsed delta +279.6 > 256 MiB",
+    "total_read_bytes": 18473730048
+  }
+}

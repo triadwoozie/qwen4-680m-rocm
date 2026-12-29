@@ -1,0 +1,132 @@
+{
+  "label": "p1_1b_3584_wgp0_ub2048",
+  "moe_cache_mib": 3584,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 8192 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 --seed 42 --spec-type draft-mtp --spec-draft-n-max 2 -ub 2048",
+  "status": "ok",
+  "cold_load_s": 2.51,
+  "short": {
+    "wall_s": 17.48,
+    "rchar_delta": 11529202222,
+    "syscr_delta": 28611,
+    "read_bytes_delta": 11655565312,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 584,
+      "total_tokens": 840,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 584,
+      "prompt_ms": 5093.564,
+      "prompt_per_token_ms": 8.721856164383562,
+      "prompt_per_second": 114.65449339597971,
+      "predicted_n": 256,
+      "predicted_ms": 12386.564,
+      "predicted_per_token_ms": 48.574760784313725,
+      "predicted_per_second": 20.58682294783283,
+      "draft_n": 249,
+      "draft_n_accepted": 130
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 1021,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "long": {
+    "wall_s": 33.52,
+    "rchar_delta": 15414640640,
+    "syscr_delta": 37198,
+    "read_bytes_delta": 15546318848,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 5157,
+      "total_tokens": 5413,
+      "prompt_tokens_details": {
+        "cached_tokens": 26
+      }
+    },
+    "timings": {
+      "cache_n": 26,
+      "prompt_n": 5131,
+      "prompt_ms": 20466.151,
+      "prompt_per_token_ms": 3.9887255895536935,
+      "prompt_per_second": 250.7066423969998,
+      "predicted_n": 256,
+      "predicted_ms": 13046.632,
+      "predicted_per_token_ms": 51.16326274509804,
+      "predicted_per_second": 19.545274213298878,
+      "draft_n": 259,
+      "draft_n_accepted": 124
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 1117,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "tool_call": {
+    "wall_s": 6.32,
+    "rchar_delta": 7208656896,
+    "syscr_delta": 22777,
+    "read_bytes_delta": 7229362176,
+    "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 227,
+      "total_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 227,
+      "prompt_ms": 2856.274,
+      "prompt_per_token_ms": 12.582704845814977,
+      "prompt_per_second": 79.47416809451755,
+      "predicted_n": 81,
+      "predicted_ms": 3458.049,
+      "predicted_per_token_ms": 43.2256125,
+      "predicted_per_second": 23.1344321610249,
+      "draft_n": 56,
+      "draft_n_accepted": 53
+    },
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "arguments": "{\"path\":\"/home/triadwoozie/Documents/LLM/AGENTS.md\",\"start_line\":1,\"end_line\":20}"
+        },
+        "id": "WoXU1v8DhochvzVdK1gzxY0D1H19iVxr"
+      }
+    ],
+    "reasoning_len": 64,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "mem": {
+    "peak_vram_mib": 450.8,
+    "peak_gtt_mib": 7761.0,
+    "peak_total_gpu_mib": 8209.4,
+    "peak_rss_mib": 3064.3,
+    "min_mem_avail_mib": 2610.7,
+    "start_cached_mib": 3162.6,
+    "max_cached_mib": 3585.3,
+    "cached_delta_mib": 422.7,
+    "peak_swap_used_mib": 1336.1,
+    "peak_nvme_temp1_c": 59.9,
+    "peak_nvme_temp2_c": 78.8,
+    "peak_nvme_temp3_c": 59.9,
+    "abort_reason": null,
+    "total_rchar": 34632251700,
+    "total_syscr": 93633,
+    "total_read_bytes": 35168911360,
+    "total_write_bytes": 49152
+  }
+}

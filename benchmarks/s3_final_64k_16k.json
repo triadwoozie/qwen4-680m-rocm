@@ -1,0 +1,59 @@
+{
+  "label": "s3_final_64k_16k",
+  "moe_cache_mib": 3584,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 65536 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 --seed 42 --spec-type draft-mtp --spec-draft-n-max 2 -b 2048 -ub 2048 -ctk q8_0 -ctv q8_0",
+  "status": "ok",
+  "cold_load_s": 5.02,
+  "custom": {
+    "wall_s": 125.66,
+    "rchar_delta": 66120419950,
+    "syscr_delta": 118040,
+    "read_bytes_delta": 66364219392,
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 22610,
+      "total_tokens": 22738,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 22610,
+      "prompt_ms": 115958.408,
+      "prompt_per_token_ms": 5.128633701901813,
+      "prompt_per_second": 194.98370484699998,
+      "predicted_n": 128,
+      "predicted_ms": 9674.198,
+      "predicted_per_token_ms": 76.1747874015748,
+      "predicted_per_second": 13.12770319565508,
+      "draft_n": 123,
+      "draft_n_accepted": 65
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 559,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "mem": {
+    "peak_vram_mib": 455.0,
+    "peak_gtt_mib": 9180.9,
+    "peak_total_gpu_mib": 9632.2,
+    "peak_rss_mib": 2362.8,
+    "min_mem_avail_mib": 1673.4,
+    "start_cached_mib": 2568.1,
+    "max_cached_mib": 3806.3,
+    "cached_delta_mib": 1238.1,
+    "peak_swap_used_mib": 1855.7,
+    "peak_nvme_temp1_c": 64.8,
+    "peak_nvme_temp2_c": 82.8,
+    "peak_nvme_temp3_c": 64.8,
+    "abort_reason": null,
+    "total_rchar": 66602572824,
+    "total_syscr": 123085,
+    "total_read_bytes": 68186415104,
+    "total_write_bytes": 61440
+  }
+}

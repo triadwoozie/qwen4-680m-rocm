@@ -1,0 +1,17 @@
+diff --git a/ggml/src/ggml-cuda/unary.cu b/ggml/src/ggml-cuda/unary.cu
+index d2fcea7fe..299efc7c3 100644
+--- a/ggml/src/ggml-cuda/unary.cu
++++ b/ggml/src/ggml-cuda/unary.cu
+@@ -31,7 +31,11 @@ static __device__ __forceinline__ float op_neg(float x) {
+ }
+ 
+ static __device__ __forceinline__ float op_step(float x) {
+-    return x > 0.0f;
++    float r = 0.0f;
++    if (x > 0.0f) {
++        r = 1.0f;
++    }
++    return r;
+ }
+ 
+ static __device__ __forceinline__ float op_gelu(float x) {

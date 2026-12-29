@@ -1,0 +1,300 @@
+[
+  {
+    "label": "p3_q4kv_64k",
+    "extra_args": [
+      "-ctk",
+      "q4_0",
+      "-ctv",
+      "q4_0",
+      "-b",
+      "2048",
+      "-ub",
+      "2048"
+    ],
+    "extra_env": null,
+    "pp": 0.0,
+    "cases": {
+      "short": {
+        "wall_s": 16.25,
+        "pp": 120.31,
+        "tg": 22.38,
+        "acc": "130/250",
+        "ms_per_step": 90.42,
+        "rep": 1,
+        "finish": "length"
+      }
+    },
+    "load_s": 3.52,
+    "status": "error: timed out",
+    "mem": {
+      "peak_gpu_mib": 8759.2,
+      "peak_rss_mib": 3439.7,
+      "min_avail_mib": 2750.0,
+      "peak_t1": 66.8,
+      "peak_t2": 85.8,
+      "abort": null
+    }
+  },
+  {
+    "label": "p3_ub1024_64k",
+    "extra_args": [
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "-b",
+      "1024",
+      "-ub",
+      "1024"
+    ],
+    "extra_env": null,
+    "pp": 0.0,
+    "cases": {
+      "short": {
+        "wall_s": 15.58,
+        "pp": 113.19,
+        "tg": 24.49,
+        "acc": "141/226",
+        "ms_per_step": 90.55,
+        "rep": 1,
+        "finish": "length"
+      },
+      "long": {
+        "wall_s": 32.59,
+        "pp": 230.58,
+        "tg": 24.68,
+        "acc": "140/229",
+        "ms_per_step": 89.05,
+        "rep": 1,
+        "finish": "length"
+      },
+      "pal_1": {
+        "wall_s": 7.12,
+        "pp": 36.01,
+        "tg": 26.86,
+        "acc": "94/127",
+        "ms_per_step": 89.7,
+        "rep": 1,
+        "finish": "length"
+      },
+      "pal_2": {
+        "wall_s": 5.8,
+        "pp": 23.37,
+        "tg": 28.28,
+        "acc": "94/127",
+        "ms_per_step": 85.18,
+        "rep": 1,
+        "finish": "length"
+      },
+      "pal_3": {
+        "wall_s": 5.75,
+        "pp": 21.61,
+        "tg": 28.58,
+        "acc": "94/127",
+        "ms_per_step": 84.3,
+        "rep": 1,
+        "finish": "length"
+      },
+      "prose": {
+        "wall_s": 8.5,
+        "pp": 37.27,
+        "tg": 21.04,
+        "acc": "74/170",
+        "ms_per_step": 87.86,
+        "rep": 1,
+        "finish": "length"
+      }
+    },
+    "load_s": 3.51,
+    "status": "ok",
+    "mem": {
+      "peak_gpu_mib": 8415.4,
+      "peak_rss_mib": 2680.9,
+      "min_avail_mib": 3593.9,
+      "peak_t1": 62.9,
+      "peak_t2": 82.8,
+      "abort": null
+    }
+  },
+  {
+    "label": "p3_pmin05_64k",
+    "extra_args": [
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "-b",
+      "2048",
+      "-ub",
+      "2048",
+      "--spec-draft-p-min",
+      "0.5"
+    ],
+    "extra_env": null,
+    "pp": 0.0,
+    "cases": {
+      "short": {
+        "wall_s": 16.59,
+        "pp": 113.66,
+        "tg": 22.28,
+        "acc": "121/174",
+        "ms_per_step": 84.79,
+        "rep": 1,
+        "finish": "length"
+      },
+      "long": {
+        "wall_s": 31.28,
+        "pp": 258.32,
+        "tg": 22.34,
+        "acc": "129/167",
+        "ms_per_step": 89.87,
+        "rep": 1,
+        "finish": "length"
+      },
+      "pal_1": {
+        "wall_s": 7.2,
+        "pp": 39.51,
+        "tg": 26.04,
+        "acc": "92/111",
+        "ms_per_step": 89.79,
+        "rep": 1,
+        "finish": "length"
+      },
+      "pal_2": {
+        "wall_s": 5.96,
+        "pp": 23.04,
+        "tg": 27.5,
+        "acc": "92/111",
+        "ms_per_step": 85.04,
+        "rep": 1,
+        "finish": "length"
+      },
+      "pal_3": {
+        "wall_s": 5.93,
+        "pp": 24.0,
+        "tg": 27.58,
+        "acc": "92/111",
+        "ms_per_step": 84.79,
+        "rep": 1,
+        "finish": "length"
+      },
+      "prose": {
+        "wall_s": 8.91,
+        "pp": 38.56,
+        "tg": 19.87,
+        "acc": "67/131",
+        "ms_per_step": 86.03,
+        "rep": 1,
+        "finish": "length"
+      }
+    },
+    "load_s": 3.51,
+    "status": "ok",
+    "mem": {
+      "peak_gpu_mib": 9167.7,
+      "peak_rss_mib": 3208.2,
+      "min_avail_mib": 2672.4,
+      "peak_t1": 61.9,
+      "peak_t2": 80.8,
+      "abort": null
+    }
+  },
+  {
+    "label": "p3_pp15_64k",
+    "extra_args": [
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "-b",
+      "2048",
+      "-ub",
+      "2048"
+    ],
+    "extra_env": null,
+    "pp": 1.5,
+    "cases": {
+      "short": {
+        "wall_s": 16.34,
+        "pp": 123.01,
+        "tg": 22.0,
+        "acc": "125/259",
+        "ms_per_step": 88.48,
+        "rep": 1,
+        "finish": "length"
+      },
+      "long": {
+        "wall_s": 31.71,
+        "pp": 255.05,
+        "tg": 22.01,
+        "acc": "136/237",
+        "ms_per_step": 96.56,
+        "rep": 1,
+        "finish": "length"
+      },
+      "pal_1": {
+        "wall_s": 7.92,
+        "pp": 37.05,
+        "tg": 23.55,
+        "acc": "90/137",
+        "ms_per_step": 96.46,
+        "rep": 2,
+        "finish": "length"
+      },
+      "pal_2": {
+        "wall_s": 6.65,
+        "pp": 25.44,
+        "tg": 24.5,
+        "acc": "90/137",
+        "ms_per_step": 92.69,
+        "rep": 2,
+        "finish": "length"
+      },
+      "pal_3": {
+        "wall_s": 6.69,
+        "pp": 17.64,
+        "tg": 24.59,
+        "acc": "90/137",
+        "ms_per_step": 92.35,
+        "rep": 2,
+        "finish": "length"
+      },
+      "prose": {
+        "wall_s": 8.49,
+        "pp": 40.86,
+        "tg": 20.83,
+        "acc": "78/160",
+        "ms_per_step": 93.09,
+        "rep": 1,
+        "finish": "length"
+      },
+      "rust_lru": {
+        "wall_s": 192.66,
+        "pp": 39.17,
+        "tg": 21.42,
+        "acc": "1996/4198",
+        "ms_per_step": 91.02,
+        "rep": 2,
+        "finish": "length",
+        "grade": {
+          "pass": false,
+          "compiles": true,
+          "rustc_errors": 0,
+          "internal_tests_ok": true,
+          "external_harness_ok": false,
+          "stderr_tail": "e of undeclared type `LruCache`\n\nerror[E0433]: cannot find type `LruCache` in this scope\n  --> /tmp/q4_lru_y3os5k5a/ext.rs:19:17\n   |\n19 |     let mut c = LruCache::new(2);\n   |                 ^^^^^^^^ use of undeclared type `LruCache`\n\nerror: aborting due to 4 previous errors\n\nSome errors have detailed explanations: E0425, E0433.\nFor more information about an error, try `rustc --explain E0425`.\n"
+        }
+      }
+    },
+    "load_s": 3.01,
+    "status": "ok",
+    "mem": {
+      "peak_gpu_mib": 9152.8,
+      "peak_rss_mib": 3438.2,
+      "min_avail_mib": 2690.9,
+      "peak_t1": 64.8,
+      "peak_t2": 83.8,
+      "abort": null
+    }
+  }
+]

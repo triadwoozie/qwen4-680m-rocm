@@ -1,0 +1,59 @@
+{
+  "label": "deep16k_32k_f16",
+  "moe_cache_mib": 3584,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 32768 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 --seed 42 --spec-type draft-mtp --spec-draft-n-max 2 -b 2048 -ub 2048",
+  "status": "ok",
+  "cold_load_s": 3.02,
+  "custom": {
+    "wall_s": 81.03,
+    "rchar_delta": 52112186276,
+    "syscr_delta": 93658,
+    "read_bytes_delta": 52251799552,
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 16950,
+      "total_tokens": 17078,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 16950,
+      "prompt_ms": 74099.563,
+      "prompt_per_token_ms": 4.371655634218289,
+      "prompt_per_second": 228.74628828782704,
+      "predicted_n": 128,
+      "predicted_ms": 6923.817,
+      "predicted_per_token_ms": 54.51824409448819,
+      "predicted_per_second": 18.34248363294408,
+      "draft_n": 117,
+      "draft_n_accepted": 67
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 590,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "mem": {
+    "peak_vram_mib": 321.6,
+    "peak_gtt_mib": 8393.0,
+    "peak_total_gpu_mib": 8714.4,
+    "peak_rss_mib": 3095.1,
+    "min_mem_avail_mib": 3582.3,
+    "start_cached_mib": 1984.2,
+    "max_cached_mib": 3574.5,
+    "cached_delta_mib": 1590.3,
+    "peak_swap_used_mib": 769.2,
+    "peak_nvme_temp1_c": 60.9,
+    "peak_nvme_temp2_c": 76.8,
+    "peak_nvme_temp3_c": 60.9,
+    "abort_reason": null,
+    "total_rchar": 52591926455,
+    "total_syscr": 98702,
+    "total_read_bytes": 54048722944,
+    "total_write_bytes": 49152
+  }
+}

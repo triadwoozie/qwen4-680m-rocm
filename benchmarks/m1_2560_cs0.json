@@ -1,0 +1,80 @@
+{
+  "label": "m1_2560_cs0",
+  "card": "/sys/class/drm/card1/device",
+  "idle_vram_mib": 644.2,
+  "idle_gtt_mib": 160.9,
+  "other_gpu_mib": 805.1,
+  "runtime_cap_mib": 5082,
+  "moe_cache_mib": 2560,
+  "moe_cache_cpu_share": 0.0,
+  "token_embd_cpu": false,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build/bin/llama-server -m /home/triadwoozie/models/cascade-3-Q4_0-experts-Q8_0.gguf --override-kv tokenizer.ggml.add_bos_token=bool:false -ngl 99 -cmoe --no-repack --load-mode mmap --moe-cache-mib 2560 --parallel 1 -c 8192 --cache-ram 0 --host 127.0.0.1 --port 8080 --jinja --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 --reasoning-budget 4000 -lv 4",
+  "status": "ok",
+  "cold_load_s": 5.52,
+  "short": {
+    "wall_s": 55.32,
+    "read_bytes_delta": 91874799616,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 538,
+      "total_tokens": 794,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 538,
+      "prompt_ms": 11272.132,
+      "prompt_per_token_ms": 20.951918215613382,
+      "prompt_per_second": 47.72832681519344,
+      "predicted_n": 256,
+      "predicted_ms": 44028.958,
+      "predicted_per_token_ms": 172.66258039215685,
+      "predicted_per_second": 5.791642854686682
+    },
+    "finish_reason": "length",
+    "has_reasoning": true,
+    "content_preview": ""
+  },
+  "long": {
+    "wall_s": 96.89,
+    "read_bytes_delta": 163947937792,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 4763,
+      "total_tokens": 5019,
+      "prompt_tokens_details": {
+        "cached_tokens": 13
+      }
+    },
+    "timings": {
+      "cache_n": 13,
+      "prompt_n": 4750,
+      "prompt_ms": 52238.772,
+      "prompt_per_token_ms": 10.997636210526315,
+      "prompt_per_second": 90.9286305581609,
+      "predicted_n": 256,
+      "predicted_ms": 44625.232,
+      "predicted_per_token_ms": 175.0009098039216,
+      "predicted_per_second": 5.714256006557007
+    },
+    "finish_reason": "length",
+    "has_reasoning": true,
+    "content_preview": ""
+  },
+  "mem": {
+    "peak_vram_mib": 919.7,
+    "peak_gtt_mib": 5127.7,
+    "peak_total_gpu_mib": 6039.3,
+    "peak_rss_mib": 1648.7,
+    "min_mem_avail_mib": 5421.4,
+    "start_cached_mib": 7165.7,
+    "max_cached_mib": 8829.5,
+    "cached_delta_mib": 1663.7,
+    "peak_swap_used_mib": 2516.4,
+    "total_read_bytes": 259892195328,
+    "total_write_bytes": 65536
+  }
+}

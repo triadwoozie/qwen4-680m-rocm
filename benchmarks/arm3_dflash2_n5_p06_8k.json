@@ -1,0 +1,18 @@
+{
+  "label": "arm3_dflash2_n5_p06_8k",
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 8192 -b 2048 -ub 2048 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 --seed 42 --spec-type draft-dflash2 --spec-draft-n-max 5 --spec-draft-p-min 0.6 -md /home/triadwoozie/models/qwen4-dflash/dflash-Qwen4-35B-A3B-Q4_K_M.gguf -ngld 99",
+  "status": "aborted",
+  "cold_load_s": 3.01,
+  "mem": {
+    "peak_vram_mib": 429.8,
+    "peak_gtt_mib": 9050.0,
+    "peak_total_gpu_mib": 9479.8,
+    "peak_rss_mib": 2060.7,
+    "min_mem_avail_mib": 3240.9,
+    "peak_swap_used_mib": 2184.9,
+    "peak_nvme_temp1_c": 54.9,
+    "peak_nvme_temp2_c": 61.9,
+    "abort_reason": "SwapUsed delta +149.5 MiB > 128.0 MiB",
+    "total_read_bytes": 737026048
+  }
+}

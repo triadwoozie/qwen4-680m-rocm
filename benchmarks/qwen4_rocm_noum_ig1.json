@@ -1,0 +1,126 @@
+{
+  "label": "qwen4_rocm_noum_ig1",
+  "moe_cache_mib": 2048,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 2048 --moe-cache-cpu-share 0 --parallel 1 -c 8192 --cache-ram 0 -fa off --fit off --host 127.0.0.1 --port 8080 --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 -ub 512",
+  "status": "ok",
+  "cold_load_s": 2.01,
+  "short": {
+    "wall_s": 24.82,
+    "rchar_delta": 16710843146,
+    "syscr_delta": 48211,
+    "read_bytes_delta": 16835866624,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 584,
+      "total_tokens": 840,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 584,
+      "prompt_ms": 6264.312,
+      "prompt_per_token_ms": 10.726561643835616,
+      "prompt_per_second": 93.22651873022927,
+      "predicted_n": 256,
+      "predicted_ms": 18555.709,
+      "predicted_per_token_ms": 72.7674862745098,
+      "predicted_per_second": 13.742401327806984
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 1041,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "long": {
+    "wall_s": 59.99,
+    "rchar_delta": 54413962987,
+    "syscr_delta": 116717,
+    "read_bytes_delta": 54448750592,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 5157,
+      "total_tokens": 5413,
+      "prompt_tokens_details": {
+        "cached_tokens": 26
+      }
+    },
+    "timings": {
+      "cache_n": 26,
+      "prompt_n": 5131,
+      "prompt_ms": 37393.514,
+      "prompt_per_token_ms": 7.2877633989475745,
+      "prompt_per_second": 137.2163097589598,
+      "predicted_n": 256,
+      "predicted_ms": 22592.797,
+      "predicted_per_token_ms": 88.59920392156862,
+      "predicted_per_second": 11.286783128268715
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 1055,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "tool_call": {
+    "wall_s": 11.37,
+    "rchar_delta": 11857002496,
+    "syscr_delta": 34355,
+    "read_bytes_delta": 11874144256,
+    "usage": {
+      "completion_tokens": 97,
+      "prompt_tokens": 227,
+      "total_tokens": 324,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 227,
+      "prompt_ms": 3379.032,
+      "prompt_per_token_ms": 14.885603524229076,
+      "prompt_per_second": 67.1790027439811,
+      "predicted_n": 97,
+      "predicted_ms": 7984.762,
+      "predicted_per_token_ms": 83.17460416666667,
+      "predicted_per_second": 12.02290061995586
+    },
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "arguments": "{\"path\":\"/home/triadwoozie/Documents/LLM/AGENTS.md\",\"start_line\":1,\"end_line\":20}"
+        },
+        "id": "RMKwfNgjs6ABCORoicgKIPvNrsE5WJDP"
+      }
+    ],
+    "reasoning_len": 105,
+    "content_len": 0,
+    "content_preview": ""
+  },
+  "mem": {
+    "peak_vram_mib": 600.2,
+    "peak_gtt_mib": 5059.7,
+    "peak_total_gpu_mib": 5643.7,
+    "peak_rss_mib": 2274.7,
+    "min_mem_avail_mib": 3907.3,
+    "start_cached_mib": 3622.6,
+    "max_cached_mib": 4595.8,
+    "cached_delta_mib": 973.2,
+    "peak_swap_used_mib": 2990.1,
+    "peak_nvme_temp1_c": 63.9,
+    "peak_nvme_temp2_c": 84.8,
+    "peak_nvme_temp3_c": 63.9,
+    "abort_reason": null,
+    "total_rchar": 83681000808,
+    "total_syscr": 205014,
+    "total_read_bytes": 84613107712,
+    "total_write_bytes": 61440
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "label": "t1_n3_8k",
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 8192 -b 2048 -ub 2048 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 0.0 --spec-type draft-mtp --spec-draft-n-max 3 -lv 4 --seed 42 --reasoning-budget 2500",
+  "status": "error: HTTP Error 503: Service Unavailable",
+  "cold_load_s": 3.02,
+  "short": {
+    "wall_s": 16.27,
+    "read_bytes_delta": 11997622272,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 584,
+      "prompt_ms": 5031.564,
+      "prompt_per_token_ms": 8.615691780821919,
+      "prompt_per_second": 116.06729040910538,
+      "predicted_n": 256,
+      "predicted_ms": 11234.712,
+      "predicted_per_token_ms": 44.05769411764706,
+      "predicted_per_second": 22.697511071044815,
+      "draft_n": 304,
+      "draft_n_accepted": 153
+    },
+    "steps": 103,
+    "tok_per_step": 2.485,
+    "ms_per_step": 109.07,
+    "accept_pct": 50.3,
+    "sha256": "198affa79b6c75b7",
+    "finish_reason": "length"
+  },
+  "cache_lines": [],
+  "sampling_lines": [
+    "0.00.087.661 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20",
+    "0.00.087.741 I llama_model_loader: - kv  38:           qwen4exp.attention.indexer.top_k u32              = 2048",
+    "0.02.683.361 I spec common_specu: - n_max=3, n_min=0, p_min=0.00, n_embd=8192, backend_sampling=1",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000",
+    "\ttop_k = 20, top_p = 0.950, min_p = 0.010, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000"
+  ],
+  "mem": {
+    "peak_vram_mib": 428.9,
+    "peak_gtt_mib": 7982.8,
+    "peak_total_gpu_mib": 8411.7,
+    "peak_rss_mib": 2823.9,
+    "min_mem_avail_mib": 2717.3,
+    "peak_swap_used_mib": 2247.9,
+    "max_swap_delta_mib": 265.5,
+    "peak_nvme_temp1_c": 57.9,
+    "peak_nvme_temp2_c": 74.8,
+    "abort_reason": "SwapUsed delta +265.5 > 256 MiB",
+    "total_read_bytes": 19051864064
+  }
+}

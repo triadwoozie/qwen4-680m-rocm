@@ -1,0 +1,135 @@
+{
+  "label": "ctx_128k_q4",
+  "moe_cache_mib": 3584,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 131072 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 --seed 42 --spec-type draft-mtp --spec-draft-n-max 2 -b 2048 -ub 2048 -ctk q4_0 -ctv q4_0",
+  "status": "ok",
+  "cold_load_s": 3.52,
+  "short": {
+    "wall_s": 17.57,
+    "rchar_delta": 11331566181,
+    "syscr_delta": 27179,
+    "read_bytes_delta": 11520839680,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 584,
+      "total_tokens": 840,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 584,
+      "prompt_ms": 5453.233,
+      "prompt_per_token_ms": 9.337727739726027,
+      "prompt_per_second": 107.09243489137545,
+      "predicted_n": 256,
+      "predicted_ms": 12110.54,
+      "predicted_per_token_ms": 47.4923137254902,
+      "predicted_per_second": 21.056038789352083,
+      "draft_n": 242,
+      "draft_n_accepted": 134
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 1077,
+    "content_len": 0,
+    "sha256": "0c5b693b2ca479f4",
+    "content_preview": ""
+  },
+  "long": {
+    "wall_s": 35.81,
+    "rchar_delta": 15440461824,
+    "syscr_delta": 35112,
+    "read_bytes_delta": 15491178496,
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 5157,
+      "total_tokens": 5413,
+      "prompt_tokens_details": {
+        "cached_tokens": 26
+      }
+    },
+    "timings": {
+      "cache_n": 26,
+      "prompt_n": 5131,
+      "prompt_ms": 23389.462,
+      "prompt_per_token_ms": 4.558460728902748,
+      "prompt_per_second": 219.37229680614288,
+      "predicted_n": 256,
+      "predicted_ms": 12415.604,
+      "predicted_per_token_ms": 48.6886431372549,
+      "predicted_per_second": 20.53867053105109,
+      "draft_n": 241,
+      "draft_n_accepted": 134
+    },
+    "finish_reason": "length",
+    "tool_calls": null,
+    "reasoning_len": 1061,
+    "content_len": 0,
+    "sha256": "cac655de464c4540",
+    "content_preview": ""
+  },
+  "tool_call": {
+    "wall_s": 6.31,
+    "rchar_delta": 6503694336,
+    "syscr_delta": 20102,
+    "read_bytes_delta": 6519607296,
+    "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 227,
+      "total_tokens": 308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 227,
+      "prompt_ms": 2941.804,
+      "prompt_per_token_ms": 12.959488986784141,
+      "prompt_per_second": 77.16353638787628,
+      "predicted_n": 81,
+      "predicted_ms": 3356.092,
+      "predicted_per_token_ms": 41.95115,
+      "predicted_per_second": 23.83724880009249,
+      "draft_n": 56,
+      "draft_n_accepted": 53
+    },
+    "finish_reason": "tool_calls",
+    "tool_calls": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "arguments": "{\"path\":\"/home/triadwoozie/Documents/LLM/AGENTS.md\",\"start_line\":1,\"end_line\":20}"
+        },
+        "id": "8bJo2Ip7f7vGO3DA1jtcQe3kyFvMMYZG"
+      }
+    ],
+    "reasoning_len": 64,
+    "content_len": 0,
+    "sha256": "1eb451359c097d45",
+    "content_preview": ""
+  },
+  "mem": {
+    "peak_vram_mib": 323.7,
+    "peak_gtt_mib": 10221.0,
+    "peak_total_gpu_mib": 10544.8,
+    "peak_rss_mib": 2813.1,
+    "min_mem_avail_mib": 1714.6,
+    "start_cached_mib": 1504.4,
+    "max_cached_mib": 2850.5,
+    "cached_delta_mib": 1346.1,
+    "peak_swap_used_mib": 969.7,
+    "peak_nvme_temp1_c": 59.9,
+    "peak_nvme_temp2_c": 79.8,
+    "peak_nvme_temp3_c": 59.9,
+    "abort_reason": null,
+    "total_rchar": 33763031779,
+    "total_syscr": 87453,
+    "total_read_bytes": 35319042048,
+    "total_write_bytes": 53248
+  }
+}

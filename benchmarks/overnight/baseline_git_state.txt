@@ -1,0 +1,10 @@
+HEAD: 6a1e889f728c662bff50916d71152465b059c69f
+BRANCH: master
+ M ggml/src/ggml-cuda/convert.cu
+ M ggml/src/ggml-cuda/fattn-tile.cuh
+ M src/models/qwen4exp.cpp
+--- DIFF STAT ---
+ ggml/src/ggml-cuda/convert.cu     | 47 +++++++++++++++++++++++++++++++++++++++
+ ggml/src/ggml-cuda/fattn-tile.cuh | 12 +++++-----
+ src/models/qwen4exp.cpp           | 24 +++++++++++++++++++-
+ 3 files changed, 76 insertions(+), 7 deletions(-)

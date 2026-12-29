@@ -1,0 +1,137 @@
+diff --git a/ggml/src/ggml-cuda/convert.cu b/ggml/src/ggml-cuda/convert.cu
+index f486d27..034a9c5 100644
+--- a/ggml/src/ggml-cuda/convert.cu
++++ b/ggml/src/ggml-cuda/convert.cu
+@@ -312,6 +312,50 @@ static void dequantize_block_q8_0_f16_rows_cuda(const void * vx, half * y, const
+     }
+ }
+ 
++// generic rows converter for the simple block types: block (x, y) converts part y of row rows[x]
++// (row 0 for x == n_rows, nothing for negative entries), the same contract as dequantize_block_q8_0_f16 with has_rows
++template <int qk, int qr, dequantize_kernel_t dequantize_kernel>
++static __global__ void dequantize_block_f16_rows(const void * __restrict__ vx, half * __restrict__ y, const int64_t ne00,
++        const int32_t * __restrict__ rows, const int64_t n_rows) {
++    const int64_t i01 = blockIdx.x < n_rows ? rows[blockIdx.x] : 0;
++    if (i01 < 0) {
++        return; // padding
++    }
++
++    const int64_t i00 = 2 * (int64_t(blockDim.x)*blockIdx.y + threadIdx.x);
++    if (i00 >= ne00) {
++        return;
++    }
++
++    const int64_t ib       = i01*(ne00/qk) + i00/qk; // block index
++    const int64_t iqs      = (i00%qk)/qr;            // quant index
++    const int64_t iybs     = i00 - i00%qk;           // y block start index
++    const int64_t y_offset = qr == 1 ? 1 : qk/2;
++
++    float2 v;
++    dequantize_kernel(vx, ib, iqs, v);
++
++    const int64_t iy0 = i01*ne00 + iybs + iqs;
++    y[iy0 + 0]        = __float2half(v.x);
++    y[iy0 + y_offset] = __float2half(v.y);
++}
++
++template<typename dst_t>
++static void dequantize_row_q4_0_cuda(const void * vx, dst_t * y, const int64_t k, cudaStream_t stream);
++
++// for ne01 contiguous rows of ne00 elements, converts only the rows in rows[0..n_rows) and row 0
++static void dequantize_block_q4_0_f16_rows_cuda(const void * vx, half * y, const int64_t ne00, const int64_t ne01,
++        const int32_t * rows, const int64_t n_rows, cudaStream_t stream) {
++    const int64_t nparts = (ne00 + 2*CUDA_DEQUANTIZE_BLOCK_SIZE - 1) / (2*CUDA_DEQUANTIZE_BLOCK_SIZE);
++    // convert all of the data if the row list covers about as much, or the grid would not fit
++    if ((n_rows + 1)*ne00 >= ne00*ne01 || nparts > 65535 || ne00 % QK4_0 != 0) {
++        dequantize_row_q4_0_cuda(vx, y, ne00*ne01, stream);
++        return;
++    }
++    const dim3 num_blocks(n_rows + 1, nparts, 1);
++    dequantize_block_f16_rows<QK4_0, QR4_0, dequantize_q4_0><<<num_blocks, CUDA_DEQUANTIZE_BLOCK_SIZE, 0, stream>>>(vx, y, ne00, rows, n_rows);
++}
++
+ template<typename dst_t>
+ static void dequantize_row_q2_K_cuda(const void * vx, dst_t * y, const int64_t k, cudaStream_t stream) {
+     const int nb = k / QK_K;
+@@ -726,6 +770,9 @@ to_fp16_rows_cuda_t ggml_get_to_fp16_rows_cuda(ggml_type type) {
+     if (type == GGML_TYPE_Q8_0 && fp16_available(ggml_cuda_info().devices[ggml_cuda_get_device()].cc)) {
+         return dequantize_block_q8_0_f16_rows_cuda;
+     }
++    if (type == GGML_TYPE_Q4_0) {
++        return dequantize_block_q4_0_f16_rows_cuda;
++    }
+     return nullptr;
+ }
+ 
+diff --git a/ggml/src/ggml-cuda/fattn-tile.cuh b/ggml/src/ggml-cuda/fattn-tile.cuh
+index b3a9a02..d7d60ef 100644
+--- a/ggml/src/ggml-cuda/fattn-tile.cuh
++++ b/ggml/src/ggml-cuda/fattn-tile.cuh
+@@ -303,8 +303,8 @@ static constexpr __host__ __device__ uint32_t ggml_cuda_fattn_tile_get_config_am
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 256, 256,  2,  64, 8,  32,  64)
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 256, 256,  4, 128, 6,  32, 256)
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 256, 256,  8, 128, 6,  32, 256)
+-    GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 256, 256, 16, 256, 5,  32, 256)
+-    GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 256, 256, 32, 256, 3,  64, 128)
++    GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 256, 256, 16, 128, 5,  32, 256)
++    GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 256, 256, 32, 128, 3,  64, 128)
+ 
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(F16, F16, 320, 256, 32, 256, 2, 128,  64)
+ 
+@@ -329,8 +329,8 @@ static constexpr __host__ __device__ uint32_t ggml_cuda_fattn_tile_get_config_am
+ 
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q4_0, Q4_0, 256, 256,  4, 128, 6,  32, 128)
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q4_0, Q4_0, 256, 256,  8, 128, 6,  32, 128)
+-    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q4_0, Q4_0, 256, 256, 16, 256, 5,  32, 128)
+-    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q4_0, Q4_0, 256, 256, 32, 256, 2,  64,  64)
++    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q4_0, Q4_0, 256, 256, 16, 128, 5,  32, 128)
++    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q4_0, Q4_0, 256, 256, 32, 128, 2,  64,  64)
+ 
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q8_0, Q8_0,  64,  64,  4, 128, 6, 128,  64)
+ 
+@@ -341,8 +341,8 @@ static constexpr __host__ __device__ uint32_t ggml_cuda_fattn_tile_get_config_am
+ 
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q8_0, Q8_0, 256, 256,  4, 128, 6,  32, 128)
+     GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q8_0, Q8_0, 256, 256,  8, 128, 6,  32, 128)
+-    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q8_0, Q8_0, 256, 256, 16, 256, 5,  32, 128)
+-    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q8_0, Q8_0, 256, 256, 32, 256, 2,  64,  64)
++    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q8_0, Q8_0, 256, 256, 16, 128, 5,  32, 128)
++    GGML_CUDA_FATTN_TILE_CONFIG_CASE(Q8_0, Q8_0, 256, 256, 32, 128, 2,  64,  64)
+ 
+     return 0;
+ }
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index 8471746..7b794cf 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -756,7 +756,29 @@ llama_model_qwen4exp::graph_mtp::graph_mtp(const llm_graph_params & params) :
+     cb(cur, "result_norm", -1);
+     res->t_embd = cur;
+ 
+-    cur = build_lora_mm(model.output, cur);
++    const int64_t n_vocab = model.output->ne[1];
++    static const int64_t mtp_draft_vocab = []() -> int64_t {
++        const char * env = std::getenv("LLAMA_MTP_DRAFT_VOCAB");
++        return (env && *env) ? std::max<int64_t>(0, std::atoll(env)) : 0;
++    }();
++    // Preserve trailing Qwen4 special/control tokens (eos=248046, pad=248044, image=248056, etc.)
++    const int64_t spec_start = 248044;
++    if (mtp_draft_vocab > 0 && mtp_draft_vocab < spec_start && n_vocab > spec_start) {
++        const int64_t n_keep = mtp_draft_vocab;
++        const int64_t n_spec = n_vocab - spec_start;
++        const int64_t n_gap  = spec_start - n_keep;
++        const int64_t n_out  = cur->ne[1];
++        ggml_tensor * head_pre  = ggml_view_2d(ctx0, model.output, model.output->ne[0], n_keep, model.output->nb[1], 0);
++        ggml_tensor * head_spec = ggml_view_2d(ctx0, model.output, model.output->ne[0], n_spec, model.output->nb[1], (size_t) spec_start * model.output->nb[1]);
++        ggml_tensor * logits_pre  = build_lora_mm(head_pre, cur);
++        ggml_tensor * logits_spec = build_lora_mm(head_spec, cur);
++        ggml_tensor * gap_buf = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, n_gap, n_out);
++        gap_buf = ggml_fill(ctx0, gap_buf, -INFINITY);
++        cur = ggml_concat(ctx0, logits_pre, gap_buf, 0);
++        cur = ggml_concat(ctx0, cur, logits_spec, 0);
++    } else {
++        cur = build_lora_mm(model.output, cur);
++    }
+     cb(cur, "result_output", -1);
+     res->t_logits = cur;
+ }

@@ -1,0 +1,11 @@
+HEAD: 6a1e889f728c662bff50916d71152465b059c69f
+BRANCH: exp/680m-ssd-overnight
+ M ggml/src/ggml-cuda/convert.cu
+ M ggml/src/ggml-cuda/fattn-tile.cuh
+ M src/llama-moe-cache.cpp
+ M src/models/qwen4exp.cpp
+ ggml/src/ggml-cuda/convert.cu     |  47 ++++++++
+ ggml/src/ggml-cuda/fattn-tile.cuh |  12 +-
+ src/llama-moe-cache.cpp           | 234 +++++++++++++++++++++++++++++++++++++-
+ src/models/qwen4exp.cpp           |  24 +++-
+ 4 files changed, 309 insertions(+), 8 deletions(-)

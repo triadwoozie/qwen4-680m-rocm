@@ -1,0 +1,27 @@
+{
+  "label": "p1_4_3584_wgp0_ub2048_dio0",
+  "moe_cache_mib": 3584,
+  "direct_io": 0,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 8192 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 --seed 42 --spec-type draft-mtp --spec-draft-n-max 2 -ub 2048",
+  "status": "aborted_or_error: SwapUsed delta +225.9 MiB > 128.0 MiB",
+  "cold_load_s": 6.52,
+  "mem": {
+    "peak_vram_mib": 478.1,
+    "peak_gtt_mib": 7508.0,
+    "peak_total_gpu_mib": 7985.9,
+    "peak_rss_mib": 3733.9,
+    "min_mem_avail_mib": 3436.7,
+    "start_cached_mib": 3492.1,
+    "max_cached_mib": 4471.4,
+    "cached_delta_mib": 979.2,
+    "peak_swap_used_mib": 1799.5,
+    "peak_nvme_temp1_c": 57.9,
+    "peak_nvme_temp2_c": 73.8,
+    "peak_nvme_temp3_c": 57.9,
+    "abort_reason": "SwapUsed delta +225.9 MiB > 128.0 MiB",
+    "total_rchar": 14908878,
+    "total_syscr": 3629,
+    "total_read_bytes": 10848796672,
+    "total_write_bytes": 32768
+  }
+}

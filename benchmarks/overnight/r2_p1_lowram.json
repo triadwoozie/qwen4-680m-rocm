@@ -1,0 +1,43 @@
+{
+  "label": "r2_p1_lowram",
+  "extra_env": [
+    "LLAMA_MOE_CACHE_IO_URING=1",
+    "LLAMA_MOE_CACHE_PACK=/home/triadwoozie/models/qwen4_experts"
+  ],
+  "ub": 1024,
+  "cases": {
+    "short": {
+      "wall_s": 15.54,
+      "pp": 115.11,
+      "tg": 24.38,
+      "acc": "141/226",
+      "ms_per_step": 90.94,
+      "sha": "c448f319aaa3bc20",
+      "rb_mib": 11857.8
+    },
+    "long": {
+      "wall_s": 283.77,
+      "pp": 202.2,
+      "tg": 23.27,
+      "acc": "140/229",
+      "ms_per_step": 94.47,
+      "sha": "c762449c4e61c11e",
+      "rb_mib": 172405.5
+    }
+  },
+  "load_s": 3.02,
+  "status": "error: HTTP Error 503: Service Unavailable",
+  "cache_lines": [
+    "0.01.765.992 I moe_cache_reader: contiguous expert pack enabled: /home/triadwoozie/models/qwen4_experts.cpack (120 tensor maps)",
+    "0.01.766.122 I moe_cache_reader: reading the uploaded experts with raw Linux io_uring + direct I/O (0 worker threads, 32 pinned slots of 2 MiB per device)"
+  ],
+  "mem": {
+    "peak_gpu_mib": 8501.2,
+    "peak_rss_mib": 3557.6,
+    "min_avail_mib": 3427.8,
+    "peak_t1": 67.8,
+    "peak_t2": 88.8,
+    "max_swap_delta": 3.7,
+    "abort": "temp2=88.8 >= 88 C"
+  }
+}

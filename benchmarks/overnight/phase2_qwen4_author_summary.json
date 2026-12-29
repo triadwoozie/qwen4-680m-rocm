@@ -1,0 +1,12 @@
+{
+  "tasks": {},
+  "error": "HTTP Error 503: Service Unavailable",
+  "mem": {
+    "peak_total_gpu_mib": 9419.3,
+    "peak_rss_mib": 2753.2,
+    "min_mem_avail_mib": 1999.7,
+    "peak_nvme_temp1_c": 51.9,
+    "peak_nvme_temp2_c": 70.8,
+    "abort_reason": "SwapUsed +528.1 > 128 MiB AND Avail=1999.7 < 2000 MiB"
+  }
+}

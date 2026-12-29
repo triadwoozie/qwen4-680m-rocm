@@ -1,0 +1,91 @@
+{
+  "label": "p4d_io_uring",
+  "extra_env": [
+    "LLAMA_MOE_CACHE_IO_URING=1"
+  ],
+  "ub": 2048,
+  "cases": {
+    "short": {
+      "wall_s": 14.95,
+      "pp": 120.9,
+      "tg": 25.21,
+      "acc": "141/226",
+      "ms_per_step": 87.96,
+      "sha": "c448f319aaa3bc20",
+      "rb_mib": 11584.6
+    },
+    "long": {
+      "wall_s": 30.79,
+      "pp": 252.36,
+      "tg": 24.39,
+      "acc": "140/230",
+      "ms_per_step": 90.12,
+      "sha": "5da02411dde1e300",
+      "rb_mib": 15183.0
+    },
+    "tool_call": {
+      "wall_s": 6.21,
+      "pp": 74.89,
+      "tg": 25.66,
+      "acc": "51/58",
+      "ms_per_step": 103.92,
+      "sha": "cc466b515e201794",
+      "rb_mib": 6776.8
+    },
+    "pal_1": {
+      "wall_s": 7.0,
+      "pp": 41.32,
+      "tg": 26.69,
+      "acc": "94/127",
+      "ms_per_step": 90.25,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 3910.1
+    },
+    "pal_2": {
+      "wall_s": 5.8,
+      "pp": 23.33,
+      "tg": 28.26,
+      "acc": "94/127",
+      "ms_per_step": 85.24,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 1777.8
+    },
+    "pal_3": {
+      "wall_s": 5.72,
+      "pp": 20.99,
+      "tg": 28.78,
+      "acc": "94/127",
+      "ms_per_step": 83.72,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 1576.1
+    },
+    "prose": {
+      "wall_s": 8.27,
+      "pp": 37.4,
+      "tg": 21.68,
+      "acc": "74/170",
+      "ms_per_step": 85.27,
+      "sha": "c9233ad8e1405191",
+      "rb_mib": 3260.8
+    }
+  },
+  "load_s": 3.02,
+  "status": "ok",
+  "cache_lines": [
+    "0.01.630.580 I moe_cache_reader: reading the uploaded experts with raw Linux io_uring + direct I/O (0 worker threads, 32 pinned slots of 2 MiB per device)",
+    "1.21.738.491 I llama_moe_cache: ubatch <= 8: hits = 334629, misses = 20977 (0 on the CPU), hit rate = 94.10%, uploaded = 18744.37 MiB",
+    "1.21.738.497 I llama_moe_cache: ubatch  > 8: hits = 6019, misses = 6448 (0 on the CPU), hit rate = 48.28%, uploaded = 5675.09 MiB",
+    "1.21.738.500 I llama_moe_cache: large batches: 40899 experts copied from the cache, 11919.62 MiB",
+    "1.21.738.503 I llama_moe_cache: direct I/O: 43878.86 MiB read",
+    "1.21.738.506 I llama_moe_cache: ROCm0 compute buffer: 6 layers, 832 slots, filled 4 times"
+  ],
+  "mem": {
+    "peak_gpu_mib": 9150.7,
+    "peak_rss_mib": 3184.0,
+    "min_avail_mib": 2665.2,
+    "peak_t1": 61.9,
+    "peak_t2": 81.8,
+    "max_swap_delta": 20.4,
+    "abort": null
+  }
+}

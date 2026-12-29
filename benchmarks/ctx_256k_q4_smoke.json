@@ -1,0 +1,27 @@
+{
+  "label": "ctx_256k_q4_smoke",
+  "moe_cache_mib": 3584,
+  "direct_io": 1,
+  "cmd": "/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm/bin/llama-server -m /home/triadwoozie/models/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -ngl 99 -ot blk\\.40\\.ffn_.*_exps=ROCm0 -cmoe --no-repack --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --moe-cache-mib 3584 --moe-cache-cpu-share 0 --parallel 1 -c 262144 --cache-ram 0 -fa on --fit off --host 127.0.0.1 --port 8080 --jinja --temp 0.0 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --reasoning-budget 2500 -lv 4 --seed 42 --spec-type draft-mtp --spec-draft-n-max 2 -b 2048 -ub 2048 -ctk q4_0 -ctv q4_0",
+  "status": "server_exited_-9",
+  "cold_load_s": 4.02,
+  "mem": {
+    "peak_vram_mib": 324.2,
+    "peak_gtt_mib": 11035.4,
+    "peak_total_gpu_mib": 11359.6,
+    "peak_rss_mib": 2344.5,
+    "min_mem_avail_mib": 1467.7,
+    "start_cached_mib": 1808.9,
+    "max_cached_mib": 3018.0,
+    "cached_delta_mib": 1209.1,
+    "peak_swap_used_mib": 789.9,
+    "peak_nvme_temp1_c": 54.9,
+    "peak_nvme_temp2_c": 61.9,
+    "peak_nvme_temp3_c": 54.9,
+    "abort_reason": "MemAvailable 1467.7 MiB < 1500.0 MiB",
+    "total_rchar": 487232567,
+    "total_syscr": 5035,
+    "total_read_bytes": 1666199552,
+    "total_write_bytes": 28672
+  }
+}
