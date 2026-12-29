@@ -1,0 +1,32 @@
+{
+  "label": "r3_p6_4096_q4_promoted",
+  "config": "build-rocm/bin/llama-server (promoted navi_stack), 4096 MiB, q4_0 KV, --cache-ram 0, ub=2048",
+  "score": "13/14",
+  "note": "Exited after niah_20k because legacy claude-local step at end of frozen qwen4_intel_suite.py was retired; script left untouched to preserve SHA256.",
+  "speed": {
+    "short": { "wall_s": 18.74, "pp": 85.08, "tg": 21.50, "acc": "135/239", "ms_per_step": 98.01 },
+    "long": { "wall_s": 43.36, "pp": 164.85, "tg": 20.88, "acc": "144/221", "ms_per_step": 109.06 },
+    "tool_call": { "wall_s": 5.75, "pp": 85.17, "tg": 26.86, "acc": "51/58", "ms_per_step": 99.28 },
+    "pal_1": { "wall_s": 7.05, "pp": 35.95, "tg": 27.19, "acc": "90/136", "ms_per_step": 83.53 },
+    "pal_2": { "wall_s": 6.03, "pp": 22.09, "tg": 27.21, "acc": "90/136", "ms_per_step": 83.49 },
+    "pal_3": { "wall_s": 5.59, "pp": 28.25, "tg": 29.21, "acc": "90/136", "ms_per_step": 77.76 },
+    "prose": { "wall_s": 7.88, "pp": 38.74, "tg": 22.81, "acc": "75/165", "ms_per_step": 82.00 }
+  },
+  "intel": {
+    "rust_lru": { "pass": false, "errs": 0, "tg": 30.46, "wall_s": 107.42, "rep": 234 },
+    "py_merge_intervals": { "pass": true, "wall_s": 46.36, "rep": 2 },
+    "py_bugfix": { "pass": true, "wall_s": 27.03, "rep": 1 },
+    "rust_borrow_fix": { "pass": true, "wall_s": 14.93, "rep": 2 },
+    "math_mod": { "pass": true, "ext": "9", "wall_s": 21.23 },
+    "math_bayes": { "pass": true, "ext": "19/217", "wall_s": 18.07 },
+    "logic_sched": { "pass": true, "ext": "```", "wall_s": 9.69 },
+    "math_rate": { "pass": true, "ext": "48", "wall_s": 10.68 },
+    "if_json_schema": { "pass": true, "exact": true },
+    "if_neg_constraint": { "pass": true, "wc": [12, 13, 13], "bad": [] },
+    "tool_select_nested": { "pass": true },
+    "tool_abstention": { "pass": true },
+    "niah_20k": { "pass": true, "hits": "3/3", "pp": 231.21, "prompt_n": 21213, "wall_s": 100.93 }
+  },
+  "swap_note": "Initial SwapUsed delta +350.4 MiB on zram0 due to desktop RAM (11,070 MiB idle avail at start).",
+  "dmesg_events": 0
+}

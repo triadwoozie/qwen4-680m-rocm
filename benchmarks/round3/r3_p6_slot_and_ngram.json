@@ -1,0 +1,49 @@
+{
+  "slot_save": {
+    "load_s": 9.86,
+    "seed_prompt_n": 7776,
+    "file_bytes": 362641736,
+    "save_wall_ms": 123.0,
+    "resp": {
+      "id_slot": 0,
+      "filename": "opencode_sys.bin",
+      "n_saved": 7783,
+      "n_written": 362641736,
+      "timings": {
+        "save_ms": 121.866
+      }
+    }
+  },
+  "slot_restore": {
+    "load_s": 3.1,
+    "restore_wall_ms": 148.0,
+    "resp": {
+      "id_slot": 0,
+      "filename": "opencode_sys.bin",
+      "n_restored": 7783,
+      "n_read": 362641736,
+      "timings": {
+        "restore_ms": 146.376
+      }
+    },
+    "followup_wall_s": 2.1,
+    "followup_cache_n": 7764,
+    "followup_prompt_n": 13
+  },
+  "ngram_smoke": {
+    "load_s": 2.51,
+    "wall_s": 11.23,
+    "pp": 46.75,
+    "tg": 31.72,
+    "acc": "182/212",
+    "mem": {
+      "peak_gpu_mib": 9285.0,
+      "peak_rss_mib": 3209.4,
+      "min_avail_mib": 2658.5,
+      "peak_t1": 57.9,
+      "peak_t2": 73.8,
+      "max_swap_delta": 72.1,
+      "abort": null
+    }
+  }
+}

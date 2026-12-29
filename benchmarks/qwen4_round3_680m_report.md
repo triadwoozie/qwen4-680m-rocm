@@ -80,13 +80,29 @@ Cloned and audited `s1mply-parad0x1cal/llama-cpp-navi21-optimizations` and `Cpec
 
 - `r3_p6_4096_q4` passed **`niah_20k 3/3`** (`100.27 s`, `235.35 pp`, `26.02 tg`, `172/186` = `92.5%` acc), cleared **`Min Avail = 2,569.6 MiB >= 2,400 MiB`**, cut direct I/O **`-14.5 GiB` (`-15.5%` vs `p5_final_20k`)**, and ran **`-5.0 C` cooler** (`79.8 C` vs `84.8 C` on `4096 q8_0`). Note: `opencode_sys.bin` was saved with `q8_0` KV, so switching default `64k` to `q4_0` KV requires re-saving `opencode_sys.bin` on the next OpenCode launch (`qwen4-save-slot`).
 
+## Phase 7 - Promoted `build-rocm/` Verification (`4096 MiB` + `q4_0` KV + `--cache-ram 0`)
+- **Promotion & RUNPATH**:
+  - Backed up `build-rocm/bin/llama-server` -> `benchmarks/round3/llama-server.pre-navi.bak` and `lib*.so*` -> `benchmarks/round3/pre-navi-libs/`.
+  - Promoted `build-rocm-exp/bin/{llama-server,lib*.so*}` -> `build-rocm/bin/` (`build-rocm-exp/` preserved untouched).
+  - Initial `readelf -d` showed `RUNPATH: [/home/triadwoozie/Documents/LLM/llama.cpp/build-rocm-exp/bin:]`. Ran `patchelf --set-rpath '$ORIGIN'` on `llama-server` and all 7 versioned `.so` files (`libggml-cpu`, `libggml-hip`, `libggml`, `libllama-common`, `libllama-server-impl`, `libllama`, `libmtmd`). Re-verified `ldd` resolves 100% inside `build-rocm/bin/` with zero `build-rocm-exp` references.
+- **Frozen Intel Suite (`benchmarks/round3/r3_p6_4096_q4_intel_suite.json`, script SHA256 unchanged `261dd7c8a71eb7df...`)**:
+  - **`13/14` PASS** (vs `12/14` on `3584 q8_0` — **`py_bugfix` flipped to PASS** in `27.03 s`, `rep=1`!).
+  - **`niah_20k`**: **PASS `3/3`** (`231.21 pp`, `100.93 s`, `prompt_n = 21,213`).
+  - **`rust_lru`**: `pass=False` (`errs=0`, **`30.46 tok/s`**, `rep=234` at `pp=0.0`; pass `LLAMA_PP=1.5` to eliminate verbatim repetition loops).
+  - Note: Initial `SwapUsed delta +350.4 MiB` on `zram0` due to desktop RAM (`11,070 MiB` idle avail at start). Legacy `claude-local` step at end of frozen script was canceled after `niah_20k` completed.
+  - `dmesg` (`amdgpu`/`nvme0n1`): **`0` events**.
+- **Refreshed `opencode_sys.bin` (`q4_0` KV, `benchmarks/round3/r3_p6_slot_and_ngram.json`)**:
+  - Saved: `362,641,736` B (`346 MiB`), `7,783` tokens, **`save_ms = 121.87 ms`**.
+  - Cold restore: **`restore_ms = 146.38 ms`** (`3.1 s` server load).
+  - Follow-up: **`cache_n = 7,764`**, **`prompt_n = 13`**, **`2.1 s` total wall**.
+- **`LLAMA_NGRAM=1` Smoke Test (promoted `4096 q4_0` default)**:
+  - `load_s = 2.51 s`, `wall_s = 11.23 s`, **`tg = 31.72 tok/s`**, **`acc = 182/212 (85.8%)`**.
+  - `Peak GPU = 9,285.0 MiB`, `Peak RSS = 3,209.4 MiB`, `Min Avail = 2,658.5 MiB`, `SwapUsed delta = +72.1 MiB`, `NVMe = 57.9 / 73.8 C`, `dmesg`: **`0` events**, no orphan `llama-server`.
+
 ## Promote / Rollback Commands
 ```bash
-# Optional: promote build-rocm-exp (navi_stack) into build-rocm
-cp ~/Documents/LLM/llama.cpp/build-rocm-exp/bin/llama-server ~/Documents/LLM/llama.cpp/build-rocm/bin/llama-server
-cp ~/Documents/LLM/llama.cpp/build-rocm-exp/bin/lib*.so* ~/Documents/LLM/llama.cpp/build-rocm/bin/
-
-# Roll back to Round 3 pre-run backup
-cp ~/Documents/LLM/benchmarks/round3/llama-server.r3.bak ~/Documents/LLM/llama.cpp/build-rocm/bin/llama-server
-cp ~/Documents/LLM/benchmarks/round3/run-qwen4.sh.r3.bak ~/Documents/LLM/run-qwen4.sh
+# Full rollback to pre-navi 4D+4E baseline (binary + .so libs + launcher)
+cp -a ~/Documents/LLM/benchmarks/round3/llama-server.pre-navi.bak ~/Documents/LLM/llama.cpp/build-rocm/bin/llama-server
+cp -a ~/Documents/LLM/benchmarks/round3/pre-navi-libs/lib*.so* ~/Documents/LLM/llama.cpp/build-rocm/bin/
+cp -a ~/Documents/LLM/benchmarks/round3/run-qwen4.sh.r3.bak ~/Documents/LLM/run-qwen4.sh
 ```
