@@ -1,0 +1,33 @@
+{
+  "label": "r3_p6_recheck_py_bugfix",
+  "load_s": 4.07,
+  "wall_s": 28.34,
+  "grade": {
+    "pass": false,
+    "stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 44, in <module>\n    assert max_window_sum([-5, -2, -1, -3], 2) == -3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 135,
+    "prompt_ms": 3109.488,
+    "prompt_per_token_ms": 23.033244444444442,
+    "prompt_per_second": 43.41550763341104,
+    "predicted_n": 738,
+    "predicted_ms": 25224.066,
+    "predicted_per_token_ms": 34.22532700135685,
+    "predicted_per_second": 29.218128433377874,
+    "draft_n": 574,
+    "draft_n_accepted": 450
+  },
+  "content": "```python\ndef append_score(score, scores=None):\n    \"\"\"Append `score` to `scores` and return the list.\n\n    Uses None as a sentinel instead of a mutable default argument, so the\n    list is not shared between calls.\n    \"\"\"\n    if scores is None:\n        scores = []\n    scores.append(score)\n    return scores\n\n\ndef max_window_sum(nums, k):\n    \"\"\"Return the maximum sum of any contiguous window of length k.\n\n    Returns 0 if the input is empty, k is invalid, or every window sum is\n    negative.\n    \"\"\"\n    if not nums or k <= 0 or k > len(nums):\n        return 0\n\n    # Seed with the first window, then slide it across the array.\n    window_sum = sum(nums[:k])\n    best = window_sum\n\n    for i in range(k, len(nums)):\n        window_sum += nums[i] - nums[i - k]\n        if window_sum > best:\n            best = window_sum\n\n    return max(best, 0)\n```",
+  "status": "ok",
+  "mem": {
+    "peak_gpu_mib": 9201.2,
+    "peak_rss_mib": 2746.8,
+    "min_avail_mib": 2740.2,
+    "peak_t1": 51.9,
+    "peak_t2": 71.8,
+    "max_swap_delta": 157.6,
+    "abort": null
+  }
+}

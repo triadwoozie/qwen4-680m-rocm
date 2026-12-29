@@ -1,0 +1,75 @@
+{
+  "label": "r3_p1_cram1024",
+  "cache_ram": 1024,
+  "moe_cache": 3584,
+  "spec_type": "draft-mtp",
+  "extra_args": [],
+  "extra_env": {},
+  "cases": {
+    "short": {
+      "wall_s": 16.07,
+      "prompt_n": 584,
+      "cache_n": 0,
+      "pred_n": 256,
+      "pp": 116.66,
+      "tg": 23.19,
+      "acc": "140/230",
+      "ms_per_step": 94.8,
+      "sha": "a4febdc2d36feb55",
+      "rb_mib": 11586.7
+    },
+    "long": {
+      "wall_s": 31.94,
+      "prompt_n": 5131,
+      "cache_n": 26,
+      "pred_n": 256,
+      "pp": 239.73,
+      "tg": 24.56,
+      "acc": "139/232",
+      "ms_per_step": 88.75,
+      "sha": "5da02411dde1e300",
+      "rb_mib": 15219.3
+    }
+  },
+  "load_s": 3.53,
+  "slot_restore": {
+    "wall_ms": 387.3,
+    "resp": {
+      "id_slot": 0,
+      "filename": "opencode_sys.bin",
+      "n_restored": 6989,
+      "n_read": 399542496,
+      "timings": {
+        "restore_ms": 385.867
+      }
+    }
+  },
+  "slot_save": {
+    "wall_ms": 377.3,
+    "resp": {
+      "id_slot": 0,
+      "filename": "_r3_tmp_slot.bin",
+      "n_saved": 6989,
+      "n_written": 399542496,
+      "timings": {
+        "save_ms": 376.25
+      }
+    }
+  },
+  "status": "error: HTTP Error 503: Service Unavailable",
+  "cache_lines": [
+    "0.01.726.759 I moe_cache_reader: contiguous expert pack enabled: /home/triadwoozie/models/qwen4_experts.cpack (120 tensor maps)",
+    "0.01.729.743 I moe_cache_reader: reading the uploaded experts with raw Linux io_uring + direct I/O (0 worker threads, 32 pinned slots of 2 MiB per device)",
+    "0.20.328.783 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    1    115    115, #gen drafts =    115, #acc drafts =    86, #gen tokens =    230, #acc tokens =   140, #mean acc len = 2.22, #acc rate/pos = (0.748, 0.470), dur(b,g,a) = 0.019, 775.229, 1.805 ms",
+    "0.52.274.131 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    2    231    231, #gen drafts =    231, #acc drafts =   166, #gen tokens =    462, #acc tokens =   279, #mean acc len = 2.21, #acc rate/pos = (0.719, 0.489), dur(b,g,a) = 0.034, 1575.611, 3.870 ms"
+  ],
+  "mem": {
+    "peak_gpu_mib": 9265.1,
+    "peak_rss_mib": 3500.7,
+    "min_avail_mib": 1990.9,
+    "peak_t1": 53.9,
+    "peak_t2": 72.8,
+    "max_swap_delta": 510.4,
+    "abort": "SwapUsed +479.5 > 128 MiB AND Avail=1990.9 < 2000 MiB"
+  }
+}

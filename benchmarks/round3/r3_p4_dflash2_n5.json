@@ -1,0 +1,29 @@
+{
+  "label": "r3_p4_dflash2_n5",
+  "n_max": 5,
+  "p_min": 0.6,
+  "cases": {},
+  "load_s": 8.54,
+  "status": "failed_health (rc=-6, abort=None)",
+  "cache_lines": [
+    "0.02.034.321 I llama_model_loader: - kv  30:                    dflash.attention.causal bool             = true",
+    "0.02.034.323 I llama_model_loader: - kv  31:             dflash.rope.dimension_sections arr[i32,4]       = [64, 0, 0, 0]",
+    "0.02.034.453 I load_arch_hparams: DFlash extract_layers = [20, 24, 28, 32, 36]",
+    "0.02.183.603 I print_info: arch                  = dflash",
+    "0.02.183.702 I print_info: general.name          = RadixArk Dflash2",
+    "0.02.183.905 I load_tensors_dflash2: DFlash2 conv kernel = 2, group = 16, selector rank = 256, top-k = 16",
+    "0.02.937.482 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+    "0.02.937.487 I common_speculative_impl_draft_dflash: - n_max=5, n_min=0, p_min=0.60",
+    "0.02.937.489 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5",
+    "0.02.950.822 I init: DFlash target features via device buffer"
+  ],
+  "mem": {
+    "peak_gpu_mib": 10091.7,
+    "peak_rss_mib": 2190.2,
+    "min_avail_mib": 2237.1,
+    "peak_t1": 55.9,
+    "peak_t2": 69.8,
+    "max_swap_delta": 466.4,
+    "abort": null
+  }
+}

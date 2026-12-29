@@ -1,0 +1,143 @@
+{
+  "label": "r3_p1_cram0",
+  "cache_ram": 0,
+  "moe_cache": 3584,
+  "spec_type": "draft-mtp",
+  "extra_args": [],
+  "extra_env": {},
+  "cases": {
+    "short": {
+      "wall_s": 15.89,
+      "prompt_n": 584,
+      "cache_n": 0,
+      "pred_n": 256,
+      "pp": 104.38,
+      "tg": 24.79,
+      "acc": "140/230",
+      "ms_per_step": 88.68,
+      "sha": "a4febdc2d36feb55",
+      "rb_mib": 11630.1
+    },
+    "long": {
+      "wall_s": 35.62,
+      "prompt_n": 5131,
+      "cache_n": 26,
+      "pred_n": 256,
+      "pp": 206.15,
+      "tg": 23.77,
+      "acc": "139/232",
+      "ms_per_step": 91.7,
+      "sha": "5da02411dde1e300",
+      "rb_mib": 15178.3
+    },
+    "tool_call": {
+      "wall_s": 6.45,
+      "prompt_n": 231,
+      "cache_n": 0,
+      "pred_n": 81,
+      "pp": 69.91,
+      "tg": 25.47,
+      "acc": "51/58",
+      "ms_per_step": 104.68,
+      "sha": "cc466b515e201794",
+      "rb_mib": 6817.4
+    },
+    "pal_1": {
+      "wall_s": 7.04,
+      "prompt_n": 43,
+      "cache_n": 0,
+      "pred_n": 160,
+      "pp": 38.58,
+      "tg": 26.84,
+      "acc": "94/127",
+      "ms_per_step": 89.77,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 3909.0
+    },
+    "pal_2": {
+      "wall_s": 5.98,
+      "prompt_n": 4,
+      "cache_n": 39,
+      "pred_n": 160,
+      "pp": 18.76,
+      "tg": 27.56,
+      "acc": "94/127",
+      "ms_per_step": 87.41,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 1785.4
+    },
+    "pal_3": {
+      "wall_s": 5.61,
+      "prompt_n": 4,
+      "cache_n": 39,
+      "pred_n": 160,
+      "pp": 24.28,
+      "tg": 29.2,
+      "acc": "94/127",
+      "ms_per_step": 82.49,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 1580.2
+    },
+    "prose": {
+      "wall_s": 8.71,
+      "prompt_n": 35,
+      "cache_n": 13,
+      "pred_n": 160,
+      "pp": 36.5,
+      "tg": 20.51,
+      "acc": "74/170",
+      "ms_per_step": 90.15,
+      "sha": "c9233ad8e1405191",
+      "rb_mib": 3220.7
+    }
+  },
+  "load_s": 4.01,
+  "slot_restore": {
+    "wall_ms": 209.5,
+    "resp": {
+      "id_slot": 0,
+      "filename": "opencode_sys.bin",
+      "n_restored": 6989,
+      "n_read": 399542496,
+      "timings": {
+        "restore_ms": 207.612
+      }
+    }
+  },
+  "slot_save": {
+    "wall_ms": 98.3,
+    "resp": {
+      "id_slot": 0,
+      "filename": "_r3_tmp_slot.bin",
+      "n_saved": 6989,
+      "n_written": 399542496,
+      "timings": {
+        "save_ms": 97.319
+      }
+    }
+  },
+  "status": "ok",
+  "cache_lines": [
+    "0.20.108.648 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    1    115    115, #gen drafts =    115, #acc drafts =    86, #gen tokens =    230, #acc tokens =   140, #mean acc len = 2.22, #acc rate/pos = (0.748, 0.470), dur(b,g,a) = 0.486, 743.451, 1.931 ms",
+    "0.55.734.280 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    2    231    231, #gen drafts =    231, #acc drafts =   166, #gen tokens =    462, #acc tokens =   279, #mean acc len = 2.21, #acc rate/pos = (0.719, 0.489), dur(b,g,a) = 0.503, 1552.104, 3.700 ms",
+    "1.02.187.499 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    3    260    260, #gen drafts =    260, #acc drafts =   192, #gen tokens =    520, #acc tokens =   330, #mean acc len = 2.27, #acc rate/pos = (0.738, 0.531), dur(b,g,a) = 0.519, 1729.600, 3.864 ms",
+    "1.09.231.039 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    4    324    324, #gen drafts =    324, #acc drafts =   246, #gen tokens =    647, #acc tokens =   424, #mean acc len = 2.31, #acc rate/pos = (0.759, 0.549), dur(b,g,a) = 0.537, 2126.730, 4.614 ms",
+    "1.15.216.403 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    5    388    388, #gen drafts =    388, #acc drafts =   300, #gen tokens =    774, #acc tokens =   518, #mean acc len = 2.34, #acc rate/pos = (0.773, 0.562), dur(b,g,a) = 0.552, 2536.921, 5.329 ms",
+    "1.20.827.993 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    6    452    452, #gen drafts =    452, #acc drafts =   354, #gen tokens =    901, #acc tokens =   612, #mean acc len = 2.35, #acc rate/pos = (0.783, 0.571), dur(b,g,a) = 0.570, 2935.305, 6.097 ms",
+    "1.29.543.310 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    7    537    537, #gen drafts =    537, #acc drafts =   406, #gen tokens =   1071, #acc tokens =   686, #mean acc len = 2.28, #acc rate/pos = (0.756, 0.521), dur(b,g,a) = 0.586, 3519.349, 7.891 ms",
+    "1.29.559.307 I llama_moe_cache: ubatch <= 8: hits = 335907, misses = 20962 (0 on the CPU), hit rate = 94.13%, uploaded = 18722.83 MiB",
+    "1.29.559.312 I llama_moe_cache: ubatch  > 8: hits = 6035, misses = 6432 (0 on the CPU), hit rate = 48.41%, uploaded = 5659.59 MiB",
+    "1.29.559.314 I llama_moe_cache: large batches: 40827 experts copied from the cache, 11902.34 MiB",
+    "1.29.559.316 I llama_moe_cache: direct I/O: 43859.10 MiB read",
+    "1.29.559.318 I llama_moe_cache: ROCm0 compute buffer: 6 layers, 832 slots, filled 4 times"
+  ],
+  "mem": {
+    "peak_gpu_mib": 9251.8,
+    "peak_rss_mib": 2718.9,
+    "min_avail_mib": 2702.0,
+    "peak_t1": 59.9,
+    "peak_t2": 79.8,
+    "max_swap_delta": 39.8,
+    "abort": null
+  }
+}

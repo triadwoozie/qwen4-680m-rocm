@@ -1,0 +1,138 @@
+{
+  "label": "r3_p1_ng_24_16",
+  "cache_ram": 0,
+  "moe_cache": 3584,
+  "spec_type": "draft-mtp,ngram-mod",
+  "extra_args": [
+    "--spec-ngram-mod-n-match",
+    "24",
+    "--spec-ngram-mod-n-min",
+    "0",
+    "--spec-ngram-mod-n-max",
+    "16"
+  ],
+  "extra_env": {},
+  "cases": {
+    "short": {
+      "wall_s": 15.14,
+      "prompt_n": 584,
+      "cache_n": 0,
+      "pred_n": 256,
+      "pp": 118.88,
+      "tg": 24.93,
+      "acc": "141/226",
+      "ms_per_step": 88.93,
+      "sha": "c448f319aaa3bc20",
+      "rb_mib": 11651.6
+    },
+    "long": {
+      "wall_s": 31.17,
+      "prompt_n": 5131,
+      "cache_n": 26,
+      "pred_n": 256,
+      "pp": 256.55,
+      "tg": 22.84,
+      "acc": "140/230",
+      "ms_per_step": 96.25,
+      "sha": "5da02411dde1e300",
+      "rb_mib": 15190.1
+    },
+    "tool_call": {
+      "wall_s": 6.09,
+      "prompt_n": 231,
+      "cache_n": 0,
+      "pred_n": 81,
+      "pp": 79.08,
+      "tg": 25.28,
+      "acc": "51/57",
+      "ms_per_step": 105.47,
+      "sha": "cc466b515e201794",
+      "rb_mib": 6811.2
+    },
+    "pal_1": {
+      "wall_s": 6.91,
+      "prompt_n": 43,
+      "cache_n": 0,
+      "pred_n": 160,
+      "pp": 44.07,
+      "tg": 26.81,
+      "acc": "94/127",
+      "ms_per_step": 89.86,
+      "sha": "24f6331aae667b7a",
+      "rb_mib": 3922.8
+    },
+    "pal_2": {
+      "wall_s": 5.43,
+      "prompt_n": 4,
+      "cache_n": 39,
+      "pred_n": 160,
+      "pp": 26.86,
+      "tg": 30.16,
+      "acc": "108/142",
+      "ms_per_step": 101.4,
+      "sha": "0bee4cf821376182",
+      "rb_mib": 2059.6
+    },
+    "pal_3": {
+      "wall_s": 2.86,
+      "prompt_n": 4,
+      "cache_n": 39,
+      "pred_n": 160,
+      "pp": 29.7,
+      "tg": 58.39,
+      "acc": "146/147",
+      "ms_per_step": 194.52,
+      "sha": "0bee4cf821376182",
+      "rb_mib": 1542.9
+    },
+    "prose": {
+      "wall_s": 8.08,
+      "prompt_n": 35,
+      "cache_n": 13,
+      "pred_n": 160,
+      "pp": 42.05,
+      "tg": 21.95,
+      "acc": "74/170",
+      "ms_per_step": 84.23,
+      "sha": "c9233ad8e1405191",
+      "rb_mib": 3239.8
+    },
+    "code_edit": {
+      "wall_s": 54.11,
+      "prompt_n": 2231,
+      "cache_n": 13,
+      "pred_n": 1536,
+      "pp": 214.79,
+      "tg": 35.11,
+      "acc": "1206/1389",
+      "ms_per_step": 132.47,
+      "sha": "a57e2a706a17d09f",
+      "rb_mib": 35730.9
+    }
+  },
+  "load_s": 3.02,
+  "status": "ok",
+  "cache_lines": [
+    "1.07.703.855 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    5    367    367, #gen drafts =    367, #acc drafts =   286, #gen tokens =    733, #acc tokens =   499, #mean acc len = 2.36, #acc rate/pos = (0.779, 0.580), dur(b,g,a) = 0.079, 2432.243, 4.813 ms",
+    "1.10.565.242 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    6    384     13, #gen drafts =     13, #acc drafts =    12, #gen tokens =    188, #acc tokens =   175, #mean acc len = 14.46, #acc rate/pos = (0.923, 0.923, 0.923, 0.923, 0.846, 0.846, 0.846, 0.846, 0.846, 0.846, 0.846, 0.769, 0.769, 0.769, 0.769, 0.769), dur(b,g,a) = 0.551, 1.715, 0.035 ms",
+    "1.10.565.248 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    6    371    371, #gen drafts =    371, #acc drafts =   290, #gen tokens =    741, #acc tokens =   506, #mean acc len = 2.36, #acc rate/pos = (0.782, 0.582), dur(b,g,a) = 0.096, 2457.359, 4.839 ms",
+    "1.18.644.049 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    7    469     13, #gen drafts =     13, #acc drafts =    12, #gen tokens =    188, #acc tokens =   175, #mean acc len = 14.46, #acc rate/pos = (0.923, 0.923, 0.923, 0.923, 0.846, 0.846, 0.846, 0.846, 0.846, 0.846, 0.846, 0.769, 0.769, 0.769, 0.769, 0.769), dur(b,g,a) = 0.576, 2.038, 0.035 ms",
+    "1.18.644.060 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    7    456    456, #gen drafts =    456, #acc drafts =   342, #gen tokens =    911, #acc tokens =   580, #mean acc len = 2.27, #acc rate/pos = (0.750, 0.522), dur(b,g,a) = 0.112, 2999.464, 6.759 ms",
+    "2.12.752.948 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    8    794     66, #gen drafts =     66, #acc drafts =    65, #gen tokens =   1033, #acc tokens =   983, #mean acc len = 15.89, #acc rate/pos = (0.985, 0.985, 0.985, 0.970, 0.939, 0.939, 0.924, 0.924, 0.924, 0.924, 0.924, 0.909, 0.909, 0.894, 0.879, 0.879), dur(b,g,a) = 0.939, 3.766, 0.168 ms",
+    "2.12.752.959 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    8    728    728, #gen drafts =    728, #acc drafts =   565, #gen tokens =   1455, #acc tokens =   982, #mean acc len = 2.35, #acc rate/pos = (0.776, 0.573), dur(b,g,a) = 0.127, 4833.387, 9.945 ms",
+    "2.12.789.260 I llama_moe_cache: ubatch <= 8: hits = 464261, misses = 30183 (0 on the CPU), hit rate = 93.90%, uploaded = 26907.85 MiB",
+    "2.12.789.264 I llama_moe_cache: ubatch  > 8: hits = 137948, misses = 28293 (0 on the CPU), hit rate = 82.98%, uploaded = 25306.02 MiB",
+    "2.12.789.266 I llama_moe_cache: large batches: 61029 experts copied from the cache, 17740.45 MiB",
+    "2.12.789.268 I llama_moe_cache: direct I/O: 79358.89 MiB read",
+    "2.12.789.271 I llama_moe_cache: ROCm0 compute buffer: 6 layers, 832 slots, filled 5 times"
+  ],
+  "mem": {
+    "peak_gpu_mib": 9213.8,
+    "peak_rss_mib": 3415.7,
+    "min_avail_mib": 2555.4,
+    "peak_t1": 64.8,
+    "peak_t2": 83.8,
+    "max_swap_delta": 0.8,
+    "abort": null
+  }
+}

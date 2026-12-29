@@ -1,0 +1,126 @@
+{
+  "label": "r3_p1_ng_12_32",
+  "cache_ram": 0,
+  "moe_cache": 3584,
+  "spec_type": "draft-mtp,ngram-mod",
+  "extra_args": [
+    "--spec-ngram-mod-n-match",
+    "12",
+    "--spec-ngram-mod-n-min",
+    "0",
+    "--spec-ngram-mod-n-max",
+    "32"
+  ],
+  "extra_env": {},
+  "cases": {
+    "short": {
+      "wall_s": 14.77,
+      "prompt_n": 584,
+      "cache_n": 0,
+      "pred_n": 256,
+      "pp": 124.6,
+      "tg": 25.29,
+      "acc": "141/226",
+      "ms_per_step": 87.66,
+      "sha": "c448f319aaa3bc20",
+      "rb_mib": 11600.8
+    },
+    "long": {
+      "wall_s": 31.74,
+      "prompt_n": 5131,
+      "cache_n": 26,
+      "pred_n": 256,
+      "pp": 255.53,
+      "tg": 21.89,
+      "acc": "133/271",
+      "ms_per_step": 94.72,
+      "sha": "333581ddc0854438",
+      "rb_mib": 16298.9
+    },
+    "tool_call": {
+      "wall_s": 7.08,
+      "prompt_n": 231,
+      "cache_n": 0,
+      "pred_n": 81,
+      "pp": 79.23,
+      "tg": 19.24,
+      "acc": "50/88",
+      "ms_per_step": 134.1,
+      "sha": "cc466b515e201794",
+      "rb_mib": 7907.7
+    },
+    "pal_1": {
+      "wall_s": 7.32,
+      "prompt_n": 43,
+      "cache_n": 0,
+      "pred_n": 160,
+      "pp": 41.34,
+      "tg": 25.32,
+      "acc": "97/142",
+      "ms_per_step": 99.69,
+      "sha": "0bee4cf821376182",
+      "rb_mib": 4347.5
+    },
+    "pal_2": {
+      "wall_s": 4.14,
+      "prompt_n": 4,
+      "cache_n": 39,
+      "pred_n": 160,
+      "pp": 25.31,
+      "tg": 39.91,
+      "acc": "145/165",
+      "ms_per_step": 265.61,
+      "sha": "0bee4cf821376182",
+      "rb_mib": 3820.0
+    },
+    "pal_3": {
+      "wall_s": 4.11,
+      "prompt_n": 4,
+      "cache_n": 39,
+      "pred_n": 160,
+      "pp": 24.95,
+      "tg": 40.28,
+      "acc": "149/165",
+      "ms_per_step": 358.89,
+      "sha": "0bee4cf821376182",
+      "rb_mib": 4129.1
+    },
+    "prose": {
+      "wall_s": 8.22,
+      "prompt_n": 35,
+      "cache_n": 13,
+      "pred_n": 160,
+      "pp": 38.69,
+      "tg": 21.74,
+      "acc": "74/170",
+      "ms_per_step": 85.05,
+      "sha": "c9233ad8e1405191",
+      "rb_mib": 3434.1
+    }
+  },
+  "load_s": 2.51,
+  "status": "error: HTTP Error 503: Service Unavailable",
+  "cache_lines": [
+    "0.48.950.757 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    2    234      1, #gen drafts =      1, #acc drafts =     1, #gen tokens =     32, #acc tokens =     7, #mean acc len = 8.00, #acc rate/pos = (1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000), dur(b,g,a) = 0.179, 0.751, 0.003 ms",
+    "0.48.950.771 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    2    233    233, #gen drafts =    233, #acc drafts =   166, #gen tokens =    465, #acc tokens =   268, #mean acc len = 2.15, #acc rate/pos = (0.712, 0.438), dur(b,g,a) = 0.031, 1533.293, 4.006 ms",
+    "0.56.029.992 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    3    263      2, #gen drafts =      2, #acc drafts =     2, #gen tokens =     64, #acc tokens =     9, #mean acc len = 5.50, #acc rate/pos = (1.000, 1.000, 0.500, 0.500, 0.500, 0.500, 0.500), dur(b,g,a) = 0.224, 0.845, 0.005 ms",
+    "0.56.029.997 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    3    261    261, #gen drafts =    261, #acc drafts =   191, #gen tokens =    521, #acc tokens =   317, #mean acc len = 2.21, #acc rate/pos = (0.732, 0.483), dur(b,g,a) = 0.048, 1721.424, 4.140 ms",
+    "1.03.353.252 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    4    323      4, #gen drafts =      4, #acc drafts =     4, #gen tokens =     91, #acc tokens =    23, #mean acc len = 6.75, #acc rate/pos = (1.000, 1.000, 0.750, 0.750, 0.750, 0.500, 0.500, 0.250, 0.250), dur(b,g,a) = 0.240, 1.045, 0.010 ms",
+    "1.03.353.258 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    4    319    319, #gen drafts =    319, #acc drafts =   239, #gen tokens =    636, #acc tokens =   402, #mean acc len = 2.26, #acc rate/pos = (0.749, 0.511), dur(b,g,a) = 0.063, 2090.526, 4.869 ms",
+    "1.07.498.262 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    5    335     10, #gen drafts =     10, #acc drafts =    10, #gen tokens =    245, #acc tokens =   160, #mean acc len = 17.00, #acc rate/pos = (1.000, 1.000, 0.900, 0.900, 0.900, 0.700, 0.700, 0.600, 0.600, 0.500, 0.500, 0.500, 0.500, 0.400, 0.400, 0.400, 0.400, 0.400, 0.400, 0.400, 0.400, 0.400, 0.400, 0.300, 0.300, 0.300, 0.300, 0.300, 0.300, 0.300, 0.300, 0.300), dur(b,g,a) = 0.253, 1.131, 0.029 ms",
+    "1.07.498.268 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    5    325    325, #gen drafts =    325, #acc drafts =   245, #gen tokens =    647, #acc tokens =   412, #mean acc len = 2.27, #acc rate/pos = (0.754, 0.514), dur(b,g,a) = 0.077, 2129.147, 4.912 ms",
+    "1.11.609.273 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    6    343     15, #gen drafts =     15, #acc drafts =    15, #gen tokens =    405, #acc tokens =   306, #mean acc len = 21.40, #acc rate/pos = (1.000, 1.000, 0.933, 0.933, 0.933, 0.800, 0.800, 0.733, 0.733, 0.667, 0.667, 0.667, 0.667, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.467, 0.467, 0.467, 0.467, 0.400, 0.400, 0.400, 0.400, 0.400), dur(b,g,a) = 0.266, 1.199, 0.041 ms",
+    "1.11.609.282 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    6    328    328, #gen drafts =    328, #acc drafts =   248, #gen tokens =    652, #acc tokens =   417, #mean acc len = 2.27, #acc rate/pos = (0.756, 0.515), dur(b,g,a) = 0.092, 2148.352, 4.919 ms",
+    "1.19.830.953 I spec common_specu: statistics        ngram-mod: #calls(b,g,a) =    7    428     15, #gen drafts =     15, #acc drafts =    15, #gen tokens =    405, #acc tokens =   306, #mean acc len = 21.40, #acc rate/pos = (1.000, 1.000, 0.933, 0.933, 0.933, 0.800, 0.800, 0.733, 0.733, 0.667, 0.667, 0.667, 0.667, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.600, 0.467, 0.467, 0.467, 0.467, 0.400, 0.400, 0.400, 0.400, 0.400), dur(b,g,a) = 0.291, 1.494, 0.041 ms",
+    "1.19.830.965 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =    7    413    413, #gen drafts =    413, #acc drafts =   300, #gen tokens =    822, #acc tokens =   491, #mean acc len = 2.19, #acc rate/pos = (0.726, 0.462), dur(b,g,a) = 0.114, 2693.649, 6.834 ms"
+  ],
+  "mem": {
+    "peak_gpu_mib": 9248.6,
+    "peak_rss_mib": 3483.8,
+    "min_avail_mib": 2524.4,
+    "peak_t1": 67.8,
+    "peak_t2": 88.8,
+    "max_swap_delta": 0.5,
+    "abort": "temp2=88.8 >= 88 C"
+  }
+}
