@@ -5,14 +5,20 @@ set -euo pipefail
 # Usage: ./run-qwen4.sh [64k|64k-q8|64k-4096|lowram|32k|128k-q4|8k]
 # Optional env: LLAMA_PP=1.5 (overrides --presence-penalty, default 0.0)
 # Optional env: LLAMA_NGRAM=1 (adds ngram-mod 24/0/16 alongside draft-mtp, default 0)
+# Optional env: LLAMA_REASONING_BUDGET=2500 (hard-caps <think> tokens; unset by default so backend_sampling=1 stays active)
 # Note: keep LLAMA_MOE_CACHE_IN_GRAPH=0 and GGML_CUDA_ENABLE_UNIFIED_MEMORY unset.
 # Wait for NVMe hwmon3 temp1 < 55 C and temp2 < 60 C between heavy benchmark runs.
 
 MODE="${1:-64k}"
 LLAMA_PP="${LLAMA_PP:-0.0}"
 LLAMA_NGRAM="${LLAMA_NGRAM:-0}"
+LLAMA_REASONING_BUDGET="${LLAMA_REASONING_BUDGET:-}"
 BATCH_ARGS=(-b 2048 -ub 2048)
 MOE_CACHE_MIB=3584
+REASONING_ARGS=()
+if [[ -n "$LLAMA_REASONING_BUDGET" ]]; then
+  REASONING_ARGS=(--reasoning-budget "$LLAMA_REASONING_BUDGET")
+fi
 SPEC_ARGS=(--spec-type draft-mtp --spec-draft-n-max 2)
 if [[ "$LLAMA_NGRAM" == "1" ]]; then
   SPEC_ARGS=(
@@ -77,7 +83,7 @@ exec env -u GGML_CUDA_ENABLE_UNIFIED_MEMORY \
     --parallel 1 "${CTX_ARGS[@]}" "${BATCH_ARGS[@]}" --cache-ram 0 \
     --slot-save-path /models/qwen4/slots \
     -fa on --fit off \
-    "${SPEC_ARGS[@]}" \
+    "${SPEC_ARGS[@]}" "${REASONING_ARGS[@]}" \
     --host 127.0.0.1 --port 8080 \
     --jinja --alias qwen4-35b-a3b --temp 0.6 --top-p 0.95 --top-k 20 \
     --min-p 0.01 --presence-penalty "$LLAMA_PP"
